@@ -1,4 +1,64 @@
 window.PORTFOLIO_PROJECTS = [
+{
+  "name": "Dota Exchange",
+  "repo": null,
+  "url": "https://dotaex.ru/",
+  "caseStudy": "cases/dota-exchange.html",
+  "category": "Product / Transaction Integrity",
+  "status": {
+    "ru": "private source · independent MVP",
+    "en": "private source · independent MVP"
+  },
+  "featured": true,
+  "stack": [
+    "TypeScript",
+    "NestJS",
+    "PostgreSQL",
+    "Prisma",
+    "Redis"
+  ],
+  "ru": {
+    "summary": "Самостоятельный P2P-маркетплейс игровых предметов.",
+    "challenge": "Согласовать жизненный цикл сделки, учет баланса и внешнее подтверждение обмена.",
+    "architecture": "Web / Telegram → backend → PostgreSQL → external integrations.",
+    "proof": "В закрытом коде проверены модели финансового учета, транзакционные механизмы и тестовые сценарии. Реальные платежи и выплаты не заявлены как действующие."
+  },
+  "en": {
+    "summary": "Independent P2P marketplace for game items.",
+    "challenge": "Coordinate deal lifecycle, balance accounting and external trade verification.",
+    "architecture": "Web / Telegram → backend → PostgreSQL → external integrations.",
+    "proof": "Private source review confirmed accounting models, transaction mechanisms and test scenarios. Live real-money payments and payouts are not claimed."
+  }
+},
+{
+  "name": "Zvuk",
+  "repo": "Zvuk",
+  "category": "Python / Async Automation",
+  "status": {
+    "ru": "public · independent project",
+    "en": "public · independent project"
+  },
+  "featured": true,
+  "stack": [
+    "Python",
+    "aiogram",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "FFmpeg"
+  ],
+  "ru": {
+    "summary": "Асинхронный Telegram-сервис обработки медиа.",
+    "challenge": "Не блокировать обработку сообщений и не выполнять одну работу несколько раз.",
+    "architecture": "Telegram → async service → PostgreSQL state → media processing.",
+    "proof": "app/core/state.py: атомарные upsert, TTL и advisory locks; app/core/database.py: async SQLAlchemy и пул соединений."
+  },
+  "en": {
+    "summary": "Asynchronous Telegram media processing service.",
+    "challenge": "Keep message handling responsive and avoid redundant work.",
+    "architecture": "Telegram → async service → PostgreSQL state → media processing.",
+    "proof": "app/core/state.py: atomic upserts, TTL and advisory locks; app/core/database.py: async SQLAlchemy and connection pooling."
+  }
+},
   {
     name: "JANQOR",
     repo: null,
@@ -8,7 +68,7 @@ window.PORTFOLIO_PROJECTS = [
       ru: "private · active product development",
       en: "private · active product development"
     },
-    featured: true,
+    featured: false,
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy async", "Redis", "Celery"],
     ru: {
       summary: "Operational control plane поверх существующих CRM, касс, 1С, мессенджеров и других источников: выявляет потери и риски, запускает управляемые действия, сохраняет доказательства и считает подтвержденный эффект.",
@@ -26,25 +86,25 @@ window.PORTFOLIO_PROJECTS = [
   {
     name: "VINFLOW",
     caseStudy: "cases/vinflow.html",
-    repo: "vinflow",
+    repo: null,
     category: "B2B SaaS / Document Automation",
     status: {
-      ru: "public · CI-tested pilot prototype",
-      en: "public · CI-tested pilot prototype"
+      ru: "private · pilot prototype",
+      en: "private · pilot prototype"
     },
-    featured: true,
+    featured: false,
     stack: ["Python", "FastAPI", "PostgreSQL", "React", "OCR", "Docker"],
     ru: {
       summary: "Система обработки автомобильных документов и учета сделок: загрузка файлов, OCR, проверка данных оператором и контролируемые переходы состояний автомобилей.",
       challenge: "Документы приходят в разных форматах, данные приходится переносить вручную, а ошибки при внесении в учет дорого обходятся бизнесу.",
       architecture: "PDF / image intake → OCR & extraction → human review → audited inventory → reserved vehicle → sale workflow.",
-      proof: "Рабочий локальный прототип с разделением организаций, журналированием и проверкой основных сценариев. 78 unit-тестов и smoke-проверка в CI. Не заявляется как готовый production SaaS."
+      proof: "Рабочий локальный прототип с разделением организаций, журналированием и проверкой основных сценариев. Тесты и smoke-проверки предусмотрены. Не заявляется как готовый production SaaS."
     },
     en: {
       summary: "A vehicle document and inventory workflow: file intake, OCR, operator review and guarded vehicle and sales state transitions.",
       challenge: "Business documents arrive in incompatible formats and manual re-entry introduces expensive inventory and sales errors.",
       architecture: "PDF / image intake → OCR & extraction → human review → audited inventory → reserved vehicle → sale workflow.",
-      proof: "A locally deployable tenant-aware pilot prototype with audit history and CI-tested workflows. 78 unit tests and smoke checks passed in CI; not yet production-ready."
+      proof: "A locally deployable tenant-aware pilot prototype with audit history and CI-tested workflows. Unit and smoke checks are configured; not yet production-ready."
     }
   },
   {
@@ -61,13 +121,13 @@ window.PORTFOLIO_PROJECTS = [
       summary: "Backend публикационной платформы с двумя схемами аутентификации, жесткими ownership-границами, аудитом и security-oriented CI.",
       challenge: "CRUD сам по себе не доказывает backend-зрелость: нужны корректная авторизация, защита от IDOR/mass assignment, безопасный lifecycle токенов, транзакции, журналирование и проверяемый release path.",
       architecture: "Django Ninja API → auth / transactional services → PostgreSQL; Redis для rate limiting; immutable audit events и structured logs для security-relevant действий.",
-      proof: "Argon2, opaque tokens с SHA-256-only storage, JWT rotation/blacklist, row locks, ownership enforcement, credential redaction, PostgreSQL integration tests, Docker smoke journey, 101 tests и 94% branch-aware coverage."
+      proof: "Argon2, opaque tokens с SHA-256-only storage, JWT rotation/blacklist, row locks, ownership enforcement, credential redaction, PostgreSQL integration tests, Docker smoke journey."
     },
     en: {
       summary: "A publishing backend with dual authentication, strict ownership boundaries, immutable auditing and security-oriented CI.",
       challenge: "CRUD alone does not prove backend maturity: authorization, IDOR/mass-assignment controls, token lifecycle, transactions, auditability and a reviewable release path matter.",
       architecture: "Django Ninja API → auth / transactional services → PostgreSQL; Redis for rate limiting; immutable audit events and structured logs for security-relevant actions.",
-      proof: "Argon2, opaque tokens with SHA-256-only storage, JWT rotation/blacklist, row locks, ownership enforcement, credential redaction, PostgreSQL integration tests, Docker smoke journey, 101 tests and 94% branch-aware coverage."
+      proof: "Argon2, opaque tokens with SHA-256-only storage, JWT rotation/blacklist, row locks, ownership enforcement, credential redaction, PostgreSQL integration tests, Docker smoke journey."
     }
   },
   {
@@ -185,7 +245,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     name: "Catoku",
     caseStudy: "cases/catoku.html",
-    repo: "cat-sudoku",
+    repo: null,
     category: "Telegram Mini App / Game Backend",
     featured: false,
     ru: { summary: "Игровая Telegram Mini App: серверная проверка головоломок, уровни, ежедневные задания, сезоны, лидерборды и экономика косметических наград." },
@@ -193,7 +253,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "ISLUMI",
-    repo: "ISLUMI",
+    repo: null,
     category: "Fullstack / Telegram Mini App",
     featured: false,
     ru: { summary: "Играбельный тестовый прототип мира с островами, экспедициями, коллекцией существ и серверной прогрессией на FastAPI, PostgreSQL и React." },
