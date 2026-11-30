@@ -42,7 +42,7 @@
     return `<a class="text-link" href="${escapeHtml(project.caseStudy)}">${label}</a>`;
   }
 
-  function projectLink(project, label = "GitHub ↗") {
+  function projectLink(project, label = project.url ? "Demo ↗" : "GitHub ↗") {
     const url = projectUrl(project);
     if (!url) {
       return `<span class="project__status">${language === "ru" ? "private / NDA-safe" : "private / NDA-safe"}</span>`;
