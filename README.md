@@ -1,6 +1,6 @@
-# Dimash Janibekov — Senior Backend Engineering Portfolio
+# Dimash Janibekov — Backend & Automation Engineering Portfolio
 
-Bilingual engineering portfolio for **Senior Backend / Integration & Automation Engineer**, intended for technical hiring teams and potential engineering project collaborators.
+Bilingual engineering portfolio for **Backend & Automation Engineer**, intended for technical hiring teams and potential engineering project collaborators.
 
 Public site: <https://dizzyz7.github.io/dimashjanibekov.github.io/>
 
@@ -17,14 +17,12 @@ AI/RAG, QA automation, monitoring, Go and TypeScript are shown as engineering br
 The site separates three types of evidence:
 
 - **Commercial experience** — MedTech, HoReCa integrations/automation and Python product development.
-- **Active product engineering** — JANQOR (private), VINFLOW (CI-tested paid-pilot prototype), Catoku, ISLUMI and TOUCH GRASS.exe.
+- **Independent product engineering** — Dota Exchange (private source, MVP), Zvuk and additional prototypes. Real-money payments are not claimed to be live.
 - **Public source evidence** — ChainScribe API, StormRelay, SignalBox, Intelligent Support Orchestrator, WTF, QA E2E, HomeLedger and other repositories.
 
 Claims are intentionally scoped:
 
-- `3+ years` refers to commercial engineering experience;
 - independent engineering practice is shown separately from commercial experience;
-- `up to 87%` refers only to selected recurring support/operational workflows in a specific integration layer, not all company workload;
 - private work is labeled as private and is not linked to a non-public repository.
 
 ## Positioning and contact
