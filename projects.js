@@ -274,5 +274,174 @@ window.PORTFOLIO_PROJECTS = [
     featured: false,
     ru: { summary: "Фокусный production-style FastAPI backend с PostgreSQL-ready wiring, SQLAlchemy, Alembic, Docker и Pytest." },
     en: { summary: "A focused production-style FastAPI backend with PostgreSQL-ready wiring, SQLAlchemy, Alembic, Docker and Pytest." }
+  },
+{
+  "name": "Sentinel",
+  "repo": "Sentinel",
+  "category": "Security / CLI",
+  "featured": false,
+  "status": {
+    "ru": "public · independent project",
+    "en": "public · independent project"
+  },
+  "ru": {
+    "summary": "CLI и регрессионные проверки: редактирование секретов, baseline fingerprints и коды политик."
+  },
+  "en": {
+    "summary": "Security-oriented CLI regression checks: redaction, baseline fingerprints and policy exit codes."
   }
+},
+{
+  "name": "ForgeQuorum",
+  "repo": "Forge-Quorum",
+  "category": "Developer Tooling",
+  "featured": false,
+  "status": {
+    "ru": "public · independent project",
+    "en": "public · independent project"
+  },
+  "ru": {
+    "summary": "Python CLI и переиспользуемые инженерные процессы Codex; не автономный планировщик."
+  },
+  "en": {
+    "summary": "Python CLI and reusable Codex engineering workflows; not an autonomous scheduler."
+  }
+},
+{
+  "name": "CargoPulse",
+  "repo": "CargoPulse",
+  "category": ".NET / Platform Foundation",
+  "featured": false,
+  "status": {
+    "ru": "public · independent project",
+    "en": "public · independent project"
+  },
+  "ru": {
+    "summary": "Фундамент .NET с locked restore, CI и сборкой контейнеров; логистические сценарии еще не реализованы."
+  },
+  "en": {
+    "summary": "Foundation milestone with locked restore, CI and container builds; shipment workflows are not implemented."
+  }
+},
+{
+  "name": "Concierge Lead Gen Bot",
+  "repo": "Concierge-Lead-Gen-Bot",
+  "category": "Python / Automation",
+  "featured": false,
+  "status": {
+    "ru": "public · independent project",
+    "en": "public · independent project"
+  },
+  "ru": {
+    "summary": "Прототип Telegram-автоматизации с aiogram, Telethon и async SQLAlchemy; предусмотрена ручная проверка."
+  },
+  "en": {
+    "summary": "Telegram automation prototype with aiogram, Telethon and async SQLAlchemy dependencies; human review described."
+  }
+},
+{
+  "name": "IKF Hundredth Window",
+  "repo": "IKF-Hundredth-Window",
+  "category": "Frontend / Community",
+  "featured": false,
+  "status": {
+    "ru": "public · independent project",
+    "en": "public · independent project"
+  },
+  "ru": {
+    "summary": "Сайт сообщества со структурированным JSON-каталогом историй; без заявления об общем backend."
+  },
+  "en": {
+    "summary": "Community website with a structured JSON story catalog; no shared backend claimed."
+  }
+}
 ];
+
+window.PORTFOLIO_ROLES = {
+  "backend": {
+    "title": "Python Backend / Backend Engineer",
+    "ru": "Python, PostgreSQL, API и надежность данных. Начните с Zvuk, ChainScribe и Dota Exchange.",
+    "en": "Python, PostgreSQL, APIs and data reliability. Start with Zvuk, ChainScribe and Dota Exchange.",
+    "projects": [
+      "Zvuk",
+      "ChainScribe API",
+      "Dota Exchange",
+      "WorkNest API",
+      "HomeLedger"
+    ],
+    "cv": "backend"
+  },
+  "automation": {
+    "title": "Integration & Automation Engineer",
+    "ru": "Коммерческие интеграции HoReCa и MedTech, webhook-процессы и асинхронная автоматизация.",
+    "en": "Commercial HoReCa and MedTech integrations, webhook workflows and async automation.",
+    "projects": [
+      "Zvuk",
+      "SignalBox",
+      "Dota Exchange",
+      "Concierge Lead Gen Bot",
+      "ForgeQuorum"
+    ],
+    "cv": "automation"
+  },
+  "support": {
+    "title": "Application Support Engineer L2/L3",
+    "ru": "Диагностика SQL/API, логи, инциденты и автоматизация поддержки. Коммерческие кейсы — в разделе опыта.",
+    "en": "SQL/API troubleshooting, logs, incidents and support automation. See commercial experience.",
+    "projects": [
+      "StormRelay",
+      "SignalBox",
+      "TelcoNet Guardian",
+      "Intelligent Support Orchestrator",
+      "Zvuk"
+    ],
+    "cv": "support"
+  },
+  "devops": {
+    "title": "Deployment / Infrastructure Engineer",
+    "ru": "Контейнеризация, CI, мониторинг и сценарии восстановления. Проектная практика, не отдельный коммерческий стаж SRE.",
+    "en": "Containers, CI, monitoring and recovery workflows. Project experience, not separate commercial SRE tenure.",
+    "projects": [
+      "StormRelay",
+      "TelcoNet Guardian",
+      "SignalBox",
+      "CargoPulse",
+      "Zvuk"
+    ]
+  },
+  "qa": {
+    "title": "QA Automation Engineer",
+    "ru": "API, UI, SQL и регрессионные сценарии конкурентного доступа.",
+    "en": "API, UI, SQL and concurrency regression scenarios.",
+    "projects": [
+      "QA Microservices E2E",
+      "Dota Exchange",
+      "Zvuk",
+      "ChainScribe API",
+      "Sentinel"
+    ]
+  },
+  "security": {
+    "title": "Security-oriented Software Engineer",
+    "ru": "Безопасность приложений, границы доступа, регрессионные проверки и коммерческий кейс инцидента.",
+    "en": "Application security, access boundaries, regression tests and a commercial incident case.",
+    "projects": [
+      "Sentinel",
+      "ChainScribe API",
+      "StormRelay",
+      "Dota Exchange"
+    ]
+  },
+  "ai": {
+    "title": "AI Integration Engineer",
+    "ru": "Асинхронные AI-интеграции и инженерный инструментарий. Качество retrieval и моделей требует измерения.",
+    "en": "Asynchronous AI integrations and developer tooling. Retrieval and model quality still require measurement.",
+    "projects": [
+      "Intelligent Support Orchestrator",
+      "Concierge Lead Gen Bot",
+      "ForgeQuorum",
+      "Dodo CV Table Detector",
+      "AI Ticket Agent"
+    ]
+  }
+};

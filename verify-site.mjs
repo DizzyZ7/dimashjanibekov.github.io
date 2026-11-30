@@ -1,4 +1,5 @@
 import { readFile, access } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
   "index.html",
@@ -11,6 +12,9 @@ const requiredFiles = [
   "robots.txt",
   "sitemap.xml",
   "cases/dota-exchange.html",
+  "cv/backend-ru.md",
+  "cv/automation-ru.md",
+  "cv/support-ru.md",
   "cases/vinflow.html",
   "cases/stormrelay.html",
   "cases/catoku.html",
@@ -29,7 +33,16 @@ const [html, css, script, projects, robots, sitemap] = await Promise.all([
   readFile("sitemap.xml", "utf8")
 ]);
 
+const context = { window: {} };
+runInNewContext(projects, context, { timeout: 1000 });
+const roleMap = context.window.PORTFOLIO_ROLES;
+const names = context.window.PORTFOLIO_PROJECTS.map(p => p.name);
 const assertions = [
+  [!script.includes("Senior Backend"), "no stale JS positioning"],
+  [html.includes("English C1") && !html.includes("English B2"), "CV language alignment"],
+  [new Set(names).size === names.length, "unique project names"],
+  [Object.keys(roleMap).length === 7 && Object.entries(roleMap).every(([key, role]) => html.includes("?role=" + key + "#roles") && role.projects.length > 0 && role.projects.every(name => names.includes(name))), "seven valid recruiter role views"],
+  [script.includes("hasOwnProperty.call(roles, requestedRole)") && script.includes("visibleProjects"), "safe role resolution and filtering"],
   [html.includes("cases/dota-exchange.html") && sitemap.includes("cases/dota-exchange.html"), "Dota case discovery"],
   [projects.includes("Dota Exchange") && projects.includes("Zvuk") && !projects.includes('repo: "Dota"'), "new projects and private repository safety"],
   [html.includes('lang="ru"'), "default document language"],
