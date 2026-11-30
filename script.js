@@ -3,6 +3,31 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const projects = window.PORTFOLIO_PROJECTS || [];
   const githubBase = "https://github.com/DizzyZ7/";
+  const roles = window.PORTFOLIO_ROLES || {};
+  const requestedRole = new URLSearchParams(location.search).get("role");
+  const activeRole = Object.prototype.hasOwnProperty.call(roles, requestedRole) ? roles[requestedRole] : null;
+  const visibleProjects = activeRole ? activeRole.projects.map(name => projects.find(project => project.name === name)).filter(Boolean) : projects;
+  function renderRole() {
+    const summary = $("#role-summary");
+    if (summary) {
+      summary.replaceChildren();
+      if (activeRole) {
+        const heading = document.createElement("h3");
+        heading.textContent = activeRole.title;
+        const description = document.createElement("p");
+        description.textContent = activeRole[language];
+        const link = document.createElement("a");
+        link.href = "#systems";
+        link.className = "text-link";
+        link.textContent = language === "ru" ? "Релевантные проекты ↓" : "Relevant projects ↓";
+        summary.append(heading, description, link);
+      }
+    }
+    $("[data-role-link]").forEach(link => {
+      if (link.dataset.roleLink === (activeRole ? requestedRole : "all")) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
 
   let language = "ru";
   try {
@@ -59,7 +84,7 @@
       ? ["Problem", "Architecture", "Engineering proof"]
       : ["Задача", "Архитектура", "Инженерное доказательство"];
 
-    featured.innerHTML = projects
+    featured.innerHTML = visibleProjects
       .filter(project => project.featured)
       .map((project, index) => {
         const copy = copyFor(project);
@@ -88,7 +113,7 @@
       })
       .join("");
 
-    selected.innerHTML = projects
+    selected.innerHTML = visibleProjects
       .filter(project => !project.featured)
       .map(project => {
         const copy = copyFor(project);
@@ -126,8 +151,8 @@
 
     const isRussian = language === "ru";
     document.title = isRussian
-      ? "Димаш Джанибеков — Senior Backend / Integration & Automation Engineer · работа и проекты"
-      : "Dimash Janibekov — Senior Backend / Integration & Automation Engineer · roles and projects";
+      ? "Димаш Джанибеков — Backend & Automation Engineer · работа и проекты"
+      : "Dimash Janibekov — Backend & Automation Engineer · roles and projects";
 
     const description = isRussian
       ? "Инженерное портфолио Димаша Джанибекова: Python backend, API, интеграции, AI и собственные продукты. Открыт к работе и инженерным проектам."
@@ -136,6 +161,7 @@
     $('meta[property="og:description"]')?.setAttribute("content", description);
     $('meta[property="og:title"]')?.setAttribute("content", document.title);
 
+    renderRole();
     renderProjects();
   }
 
