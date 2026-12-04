@@ -197,7 +197,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#theme-control').textContent"),"Dark");
   await layout(390,".nav__inner,.review-grid,.review-card");
   assert.equal(await evaluate("document.querySelectorAll('#review-paths .review-card').length"),7);
-  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),17);
+  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),21);
   await viewport(1440);
   await layout(1440,".nav__inner,.review-grid,.review-card");
   await navigate("/index.html");
@@ -213,7 +213,7 @@ try {
   console.log("OK: local navigation measurements "+JSON.stringify(perf));
   console.log("OK: static review index, mobile/desktop and persisted language");
   await viewport(390);
-  for(const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh"]){
+  for(const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh","cargopulse","telconet","dodo-cv","lexforge"]){
     await navigate("/cases/"+slug+".html");
     await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.review-card,.cs-limits");
     assert.equal(await evaluate("document.querySelectorAll('#review details').length"),3);
