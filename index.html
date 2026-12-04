@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://dizzyz7.github.io/dimashjanibekov.github.io/IMG_5457.png">
   <meta property="og:image:alt" content="Димаш Джанибеков">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=20261204a">
+  <link rel="stylesheet" href="styles.css?v=20261204c">
   <link rel="stylesheet" href="accessibility.css?v=20261023">
   <link rel="stylesheet" href="evidence-guide.css?v=20261023">
   <script type="application/ld+json">
@@ -295,6 +295,21 @@
           </div>
           <p data-ru="Флагманские системы выбраны не по количеству технологий, а по глубине архитектуры: failure semantics, security boundaries, данные, observability, тестирование и эксплуатация." data-en="Flagship systems are selected for architectural depth rather than technology count: failure semantics, security boundaries, data, observability, testing and operations.">Флагманские системы выбраны не по количеству технологий, а по глубине архитектуры: failure semantics, security boundaries, данные, observability, тестирование и эксплуатация.</p>
         </div>
+        <section class="project-discovery" id="competencies" aria-labelledby="competencies-title">
+          <div class="discovery-heading"><p class="kicker">COMPETENCY MAP / PROJECT DISCOVERY</p><h3 id="competencies-title" data-ru="Компетенции с доказательствами" data-en="Competencies with evidence">Компетенции с доказательствами</h3><p data-ru="Выберите область или найдите проект по названию и технологиям. Фильтры работают внутри выбранного карьерного направления." data-en="Choose an area or search projects by name and technology. Filters apply within the selected career view.">Выберите область или найдите проект по названию и технологиям. Фильтры работают внутри выбранного карьерного направления.</p></div>
+          <div class="competency-grid">
+          <article class="competency-card"><h3>Backend & Data</h3><p data-ru="API, транзакции, конкурентный доступ" data-en="APIs, transactions, concurrency">API, транзакции, конкурентный доступ</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="backend" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/zvuk.html">Zvuk · SQL queue ↗</a></div></article>
+          <article class="competency-card"><h3>Integration & Automation</h3><p data-ru="Webhooks, очереди, автоматизация процессов" data-en="Webhooks, queues, workflow automation">Webhooks, очереди, автоматизация процессов</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="integration" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/signalbox.html">SignalBox · delivery history ↗</a></div></article>
+          <article class="competency-card"><h3>Reliability & Operations</h3><p data-ru="Восстановление, мониторинг, обработка отказов" data-en="Recovery, monitoring, failure handling">Восстановление, мониторинг, обработка отказов</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="reliability" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/stormrelay.html">StormRelay · incident response ↗</a></div></article>
+          <article class="competency-card"><h3>Application Security</h3><p data-ru="Границы доступа, контроль рисков и секретов" data-en="Access boundaries, risk and secret controls">Границы доступа, контроль рисков и секретов</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="security" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/sentinel.html">Sentinel · baseline / SARIF ↗</a></div></article>
+          <article class="competency-card"><h3>Quality & Testing</h3><p data-ru="API, UI и регрессионные проверки" data-en="API, UI and regression checks">API, UI и регрессионные проверки</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="quality" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/zvuk.html#evidence">Zvuk · integration tests ↗</a></div></article>
+          <article class="competency-card"><h3>AI & Speech</h3><p data-ru="Локальные модели, речевые сервисы, оценка" data-en="Local models, speech services, evaluation">Локальные модели, речевые сервисы, оценка</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="ai" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/tiim-pulse.html">Pulse · evaluation ↗</a></div></article>
+          <article class="competency-card"><h3>Developer Tooling</h3><p data-ru="CLI, worktrees, управляемое исполнение" data-en="CLIs, worktrees, controlled execution">CLI, worktrees, управляемое исполнение</p><div class="competency-actions"><button type="button" class="competency-filter" data-competency="tooling" aria-pressed="false" disabled><span data-ru="Показать проекты" data-en="Filter projects">Показать проекты</span></button><a class="text-link" href="cases/forgequorum.html">ForgeQuorum · trust model ↗</a></div></article>
+          </div>
+          <div class="project-toolbar"><div class="project-search-field"><label for="project-search" data-ru="Поиск по проектам" data-en="Search projects">Поиск по проектам</label><input id="project-search" type="search" autocomplete="off" maxlength="160" placeholder="Python, PostgreSQL, RAG..." disabled></div><button id="clear-project-filters" type="button" class="competency-filter" disabled data-ru="Сбросить фильтры" data-en="Reset filters">Сбросить фильтры</button></div>
+          <p id="project-count" role="status" aria-live="polite"></p>
+          <p id="project-empty" hidden data-ru="Нет подходящих проектов. Измените запрос или сбросьте фильтры." data-en="No matching projects. Change the query or reset filters.">Нет подходящих проектов. Измените запрос или сбросьте фильтры.</p>
+        </section>
         <div class="case-spotlights" aria-label="Selected engineering case studies">
           <a class="case-spotlight" data-project="Dota Exchange" href="cases/dota-exchange.html">
             <small>01 / TRANSACTION INTEGRITY</small><b>Dota Exchange</b>
@@ -334,6 +349,16 @@
           <a class="case-spotlight" data-project="Intelligence Cup — TIIm" href="cases/tiim-pulse.html">
             <small>08 / AI EVALUATION</small><b>ТИИм Pulse</b>
             <span data-ru="Контекстная классификация, проверяемые сигналы и оценка качества." data-en="Context classification, reviewable signals and quality evaluation.">Контекстная классификация, проверяемые сигналы и оценка качества.</span>
+            <strong data-ru="Подробный кейс ↗" data-en="Read case study ↗">Подробный кейс ↗</strong>
+          </a>
+          <a class="case-spotlight" data-project="Sentinel" href="cases/sentinel.html">
+            <small>09 / SECURITY ENGINEERING</small><b>Sentinel</b>
+            <span data-ru="Локальный анализ, baseline, редактирование секретов и SARIF." data-en="Local scanning, baseline, secret redaction and SARIF.">Локальный анализ, baseline, редактирование секретов и SARIF.</span>
+            <strong data-ru="Подробный кейс ↗" data-en="Read case study ↗">Подробный кейс ↗</strong>
+          </a>
+          <a class="case-spotlight" data-project="ForgeQuorum" href="cases/forgequorum.html">
+            <small>10 / DEVELOPER TOOLING</small><b>ForgeQuorum</b>
+            <span data-ru="Git worktrees, явный запуск Codex и границы доверия." data-en="Git worktrees, explicit Codex execution and trust boundaries.">Git worktrees, явный запуск Codex и границы доверия.</span>
             <strong data-ru="Подробный кейс ↗" data-en="Read case study ↗">Подробный кейс ↗</strong>
           </a>
         </div>
@@ -489,7 +514,7 @@
     </div>
   </footer>
 
-  <script src="projects.js?v=20261204b"></script>
-  <script src="script.js?v=20261204"></script>
+  <script src="projects.js?v=20261204c"></script>
+  <script src="script.js?v=20261204c"></script>
 </body>
 </html>
