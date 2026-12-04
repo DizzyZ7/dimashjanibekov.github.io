@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dizzyz7.github.io/dimashjanibekov.github.io/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -10,4 +10,7 @@
   <url><loc>https://dizzyz7.github.io/dimashjanibekov.github.io/cases/stormrelay.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://dizzyz7.github.io/dimashjanibekov.github.io/cases/catoku.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://dizzyz7.github.io/dimashjanibekov.github.io/cases/dota-exchange.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://dizzyz7.github.io/dimashjanibekov.github.io/cases/zvuk.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://dizzyz7.github.io/dimashjanibekov.github.io/cases/horeca-integrations.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://dizzyz7.github.io/dimashjanibekov.github.io/cases/medclick.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
