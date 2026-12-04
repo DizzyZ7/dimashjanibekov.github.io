@@ -12,6 +12,8 @@ const requiredFiles = [
   "robots.txt",
   "sitemap.xml",
   "cases/dota-exchange.html",
+  "cases/pokepulse.html",
+  "cases/demos.js",
   "cases/zvuk.html",
   "cases/sentinel.html",
   "cases/forgequorum.html",
@@ -158,7 +160,7 @@ function exerciseRole(role, query = "", skill = "", reset = false) {
 for (const role of ["all", ...Object.keys(roleMap), "constructor", "unknown"]) {
   assertions.push([exerciseRole(role), "runtime role filtering: " + role]);
 }
-for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum"]) {
+for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum", "pokepulse"]) {
   const page = await readFile("cases/" + slug + ".html", "utf8");
   assertions.push([page.includes('id="architecture"') && page.includes('id="evidence"') && page.includes("CURRENT LIMITATIONS") && page.includes("data-en="), "bilingual evidence and limitations: " + slug]);
   assertions.push([html.includes("cases/" + slug + ".html") && sitemap.includes("cases/" + slug + ".html"), "case discovery: " + slug]);
@@ -182,6 +184,14 @@ for (const c of map) {
 }
 for (const args of [["all","POSTGRESQL"],["all","Python PostgreSQL"],["all","очередь"],["all","<script>alert(1)</script>"],["all","zzzz_no_match"],["security","","ai"],["backend","PostgreSQL","backend"],["all","nonexistent","security",true]]) {
   assertions.push([exerciseRole(...args), "search/combined/reset: " + JSON.stringify(args)]);
+}
+const pokeCase = await readFile("cases/pokepulse.html", "utf8");
+const poke = context.window.PORTFOLIO_PROJECTS.find(p => p.name === "PokePulse");
+assertions.push([poke && poke.url === null && !poke.repo && !pokeCase.includes("telegram-poke-bot") && !pokeCase.includes("bothost.tech"), "PokePulse private source boundary"]);
+for (const slug of ["dota-exchange", "zvuk", "signalbox"]) {
+  const page = await readFile("cases/" + slug + ".html", "utf8");
+  const project = context.window.PORTFOLIO_PROJECTS.find(p => p.caseStudy === "cases/" + slug + ".html");
+  assertions.push([project?.interactiveDemo === true && page.includes('id="interactive-demo"') && page.includes('src="demos.js"') && page.includes("Educational"), "local simulation and disclaimer: " + slug]);
 }
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {

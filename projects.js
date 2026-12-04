@@ -4,6 +4,7 @@ window.PORTFOLIO_PROJECTS = [
   "repo": null,
   "url": "https://dotaex.ru/",
   "caseStudy": "cases/dota-exchange.html",
+    "interactiveDemo": true,
   "category": "Product / Transaction Integrity",
   "status": {
     "ru": "private source · independent MVP",
@@ -33,6 +34,7 @@ window.PORTFOLIO_PROJECTS = [
 {
   "name": "Zvuk",
   "caseStudy": "cases/zvuk.html",
+    "interactiveDemo": true,
   "repo": "Zvuk",
   "category": "Python / Async Automation",
   "status": {
@@ -158,6 +160,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     name: "SignalBox",
     caseStudy: "cases/signalbox.html",
+    "interactiveDemo": true,
     repo: "SignalBox",
     category: "Go / Integration Platform",
     status: {
@@ -392,6 +395,31 @@ window.PORTFOLIO_PROJECTS = [
   "en": {
     "summary": "Three team cases: HR, Pulse AI agent and retail. Pulse is a local prototype with Python unit/API checks configured in CI. Participation, not an award or commercial deployment."
   }
+},
+{
+  "name": "PokePulse",
+  "caseStudy": "cases/pokepulse.html",
+  "url": null,
+  "category": "Game Backend / Telegram",
+  "stack": [
+    "Python",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Alembic",
+    "Telegram",
+    "Async workers"
+  ],
+  "featured": false,
+  "status": {
+    "ru": "closed source · independent project",
+    "en": "closed source · independent project"
+  },
+  "ru": {
+    "summary": "Игровой backend: Living World, транзакционные волны встреч, планировщик по дедлайнам и конкурентная поимка. Обобщенный разбор закрытого кода."
+  },
+  "en": {
+    "summary": "Game backend: Living World, transactional encounter waves, deadline-driven scheduling and concurrent capture. Privacy-safe private source review."
+  }
 }
 ];
 
@@ -405,7 +433,8 @@ window.PORTFOLIO_ROLES = {
       "ChainScribe API",
       "Dota Exchange",
       "WorkNest API",
-      "HomeLedger"
+      "HomeLedger",
+      "PokePulse"
     ],
     "cv": "backend"
   },
@@ -419,7 +448,8 @@ window.PORTFOLIO_ROLES = {
       "Dota Exchange",
       "Concierge Lead Gen Bot",
       "ForgeQuorum",
-      "Offline Speech STT/TTS"
+      "Offline Speech STT/TTS",
+      "PokePulse"
     ],
     "cv": "automation"
   },
@@ -457,7 +487,8 @@ window.PORTFOLIO_ROLES = {
       "Dota Exchange",
       "Zvuk",
       "ChainScribe API",
-      "Sentinel"
+      "Sentinel",
+      "PokePulse"
     ]
   },
   "security": {
@@ -498,7 +529,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "ChainScribe API",
       "Dota Exchange",
       "WorkNest API",
-      "HomeLedger"
+      "HomeLedger",
+      "PokePulse"
     ],
     "proof": "Zvuk · SQL queue",
     "url": "cases/zvuk.html"
@@ -513,7 +545,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Zvuk",
       "Dota Exchange",
       "Concierge Lead Gen Bot",
-      "Offline Speech STT/TTS"
+      "Offline Speech STT/TTS",
+      "PokePulse"
     ],
     "proof": "SignalBox · delivery history",
     "url": "cases/signalbox.html"
@@ -557,7 +590,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Sentinel",
       "Zvuk",
       "ChainScribe API",
-      "SignalBox"
+      "SignalBox",
+      "PokePulse"
     ],
     "proof": "Zvuk · integration tests",
     "url": "cases/zvuk.html#evidence"
