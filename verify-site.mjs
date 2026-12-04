@@ -27,7 +27,8 @@ const requiredFiles = [
   "cases/stormrelay.html",
   "cases/catoku.html",
   "cases/case.css",
-  "cases/case.js"
+  "cases/case.js",
+  "verify-browser.mjs"
 ];
 
 await Promise.all(requiredFiles.map(file => access(file)));
