@@ -197,7 +197,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#theme-control').textContent"),"Dark");
   await layout(390,".nav__inner,.review-grid,.review-card");
   assert.equal(await evaluate("document.querySelectorAll('#review-paths .review-card').length"),7);
-  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),13);
+  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),17);
   await viewport(1440);
   await layout(1440,".nav__inner,.review-grid,.review-card");
   await navigate("/index.html");
@@ -213,6 +213,21 @@ try {
   console.log("OK: local navigation measurements "+JSON.stringify(perf));
   console.log("OK: static review index, mobile/desktop and persisted language");
   await viewport(390);
+  for(const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh"]){
+    await navigate("/cases/"+slug+".html");
+    await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.review-card,.cs-limits");
+    assert.equal(await evaluate("document.querySelectorAll('#review details').length"),3);
+    const first="document.querySelector('#review details')";
+    assert.equal(await evaluate(first+".open"),false);
+    await evaluate(first+".querySelector('summary').click()");
+    assert.equal(await evaluate(first+".open"),true);
+    await evaluate("document.querySelector('#lang').click()");
+    assert.equal(await evaluate("document.documentElement.lang"),"ru");
+    assert.equal(await evaluate(first+".open"),true);
+    await evaluate("document.querySelector('#lang').click()");
+    assert.equal(await evaluate("document.documentElement.lang"),"en");
+    console.log("OK: technical interview disclosure and mobile case "+slug);
+  }
   await navigate("/cases/pokepulse.html");
   await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.cs-limits");
   console.log("OK: PokePulse mobile case");
