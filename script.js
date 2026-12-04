@@ -131,11 +131,14 @@
             </div>
             <div class="project__body">
               <p class="project__summary">${escapeHtml(copy.summary)}</p>
+              <details class="project-details">
+                <summary>${language === "ru" ? "Задача, архитектура и доказательства" : "Problem, architecture and evidence"}</summary>
               <div class="project__evidence">
                 <div><b>${labels[0]}</b><p>${escapeHtml(copy.challenge)}</p></div>
                 <div><b>${labels[1]}</b><p>${escapeHtml(copy.architecture)}</p></div>
                 <div><b>${labels[2]}</b><p>${escapeHtml(copy.proof)}</p></div>
               </div>
+              </details>
             </div>
           </article>`;
       })
@@ -146,12 +149,16 @@
         const copy = copyFor(project);
         const url = projectUrl(project);
         const link = url
-          ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.name)} on GitHub">repo ↗</a>`
-          : `<span aria-label="private project">private</span>`;
+          ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.name)} — ${project.url ? "Demo" : "GitHub"}">${project.url ? "Demo" : "GitHub"} ↗</a>`
+          : `<span class="project__status">${language === "ru" ? "Закрытый код" : "Private source"}</span>`;
+        const tags = (project.stack || []).slice(0, 5);
         return `
           <article class="work">
             <small>${escapeHtml(project.category)}</small>
-            <div><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(copy.summary)}</p></div>
+            <div class="work__body"><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(copy.summary)}</p>
+              ${tags.length ? `<div class="tags">${tags.map(item => `<span>${escapeHtml(item)}</span>`).join("")}</div>` : ""}
+            </div>
+            <p class="work__status">${escapeHtml(statusFor(project))}</p>
             <div class="work__links">${caseStudyLink(project)}${link}</div>
           </article>`;
       })
