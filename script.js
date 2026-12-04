@@ -6,7 +6,19 @@
   const roles = window.PORTFOLIO_ROLES || {};
   const requestedRole = new URLSearchParams(location.search).get("role");
   const activeRole = Object.prototype.hasOwnProperty.call(roles, requestedRole) ? roles[requestedRole] : null;
-  const visibleProjects = activeRole ? activeRole.projects.map(name => projects.find(project => project.name === name)).filter(Boolean) : projects;
+  const roleProjects = activeRole ? activeRole.projects.map(name => projects.find(project => project.name === name)).filter(Boolean) : projects;
+  const competencies = window.PORTFOLIO_COMPETENCIES || [];
+  let activeCompetency = "";
+  let searchQuery = "";
+  function projectMatches(project, terms) {
+    const searchable = [project.name, project.repo, project.category, ...(project.stack || []), ...Object.values(project.ru || {}), ...Object.values(project.en || {})].join(" ").toLowerCase();
+    return terms.every(term => searchable.includes(term));
+  }
+  function filteredProjects() {
+    const competency = competencies.find(item => item.id === activeCompetency);
+    const terms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return roleProjects.filter(project => (!competency || competency.projects.includes(project.name)) && projectMatches(project, terms));
+  }
   function renderRole() {
     const summary = $("#role-summary");
     if (summary) {
@@ -76,6 +88,14 @@
   }
 
   function renderProjects() {
+    const visibleProjects = filteredProjects();
+    const count = $("#project-count");
+    if (count) count.textContent = language === "ru" ? "Проекты: " + visibleProjects.length + " из " + roleProjects.length : "Projects: " + visibleProjects.length + " of " + roleProjects.length;
+    const empty = $("#project-empty");
+    if (empty) empty.hidden = visibleProjects.length !== 0;
+    $$("[data-competency]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.competency === activeCompetency));
+    });
     const activeNames = new Set(visibleProjects.map(project => project.name));
     $$(".case-spotlight[data-project]").forEach(card => { card.hidden = !activeNames.has(card.dataset.project); });
     const spotlights = $(".case-spotlights");
@@ -182,6 +202,33 @@
     applyLanguage();
   });
 
+  const search = $("#project-search");
+  const clear = $("#clear-project-filters");
+  if (search) {
+    search.disabled = false;
+    search.addEventListener("input", () => {
+      searchQuery = search.value.slice(0, 160);
+      renderProjects();
+    });
+  }
+  if (clear) {
+    clear.disabled = false;
+    clear.addEventListener("click", () => {
+      searchQuery = "";
+      activeCompetency = "";
+      if (search) search.value = "";
+      renderProjects();
+    });
+  }
+  $$("[data-competency]").forEach(button => {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      const id = button.dataset.competency;
+      if (!competencies.some(item => item.id === id)) return;
+      activeCompetency = activeCompetency === id ? "" : id;
+      renderProjects();
+    });
+  });
   $("#print")?.addEventListener("click", () => window.print());
   applyLanguage();
 })();
