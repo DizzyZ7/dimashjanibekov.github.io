@@ -76,10 +76,10 @@ try {
     const result=await evaluate(`(() => {
       const w=document.documentElement.clientWidth;
       const nodes=[...document.querySelectorAll(${JSON.stringify(selectors)})].filter(n=>n.getClientRects().length);
-      return {width:w,scroll:document.documentElement.scrollWidth,overflow:nodes.filter(n=>{const r=n.getBoundingClientRect();return r.left < -2 || r.right > w+2;}).map(n=>n.className||n.id)};
+      return {width:innerWidth,client:w,scroll:document.documentElement.scrollWidth,overflow:nodes.filter(n=>{const r=n.getBoundingClientRect();return r.left < -2 || r.right > w+2;}).map(n=>n.className||n.id)};
     })()`);
     assert.equal(result.width,width,"viewport width");
-    assert.ok(result.scroll<=width+2,JSON.stringify(result));
+    assert.ok(result.scroll<=result.client+2,JSON.stringify(result));
     assert.deepEqual(result.overflow,[],JSON.stringify(result));
   }
   async function checkPalette() {
