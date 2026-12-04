@@ -355,6 +355,38 @@ window.PORTFOLIO_PROJECTS = [
   "en": {
     "summary": "Community website with a structured JSON story catalog; no shared backend claimed."
   }
+},
+{
+  "name": "Offline Speech STT/TTS",
+  "repo": "voice_project_rhvoice",
+  "category": "Speech AI / Industrial Automation",
+  "featured": false,
+  "status": {
+    "ru": "public · prototype / team case",
+    "en": "public · prototype / team case"
+  },
+  "ru": {
+    "summary": "Автономный голосовой сервис: STT/TTS, FastAPI, оркестрация, MQTT и мониторинг в конфигурации Compose. Прототип, не сертифицированная промышленная система."
+  },
+  "en": {
+    "summary": "Offline speech service: STT/TTS, FastAPI, orchestration, MQTT and monitoring in Compose. Prototype, not a certified industrial system."
+  }
+},
+{
+  "name": "Intelligence Cup — TIIm",
+  "repo": "GAZPROM_Intelligence_Cup_2026",
+  "category": "Team Competition / AI & Product Analytics",
+  "featured": false,
+  "status": {
+    "ru": "public · team competition project",
+    "en": "public · team competition project"
+  },
+  "ru": {
+    "summary": "Три командных кейса: HR, ИИ-агент Pulse и ретейл. Pulse — локальный прототип; в CI предусмотрены Python unit/API-тесты. Участие, не победа и не коммерческое внедрение."
+  },
+  "en": {
+    "summary": "Three team cases: HR, Pulse AI agent and retail. Pulse is a local prototype with Python unit/API checks configured in CI. Participation, not an award or commercial deployment."
+  }
 }
 ];
 
@@ -381,7 +413,8 @@ window.PORTFOLIO_ROLES = {
       "SignalBox",
       "Dota Exchange",
       "Concierge Lead Gen Bot",
-      "ForgeQuorum"
+      "ForgeQuorum",
+      "Offline Speech STT/TTS"
     ],
     "cv": "automation"
   },
@@ -442,7 +475,9 @@ window.PORTFOLIO_ROLES = {
       "Concierge Lead Gen Bot",
       "ForgeQuorum",
       "Dodo CV Table Detector",
-      "AI Ticket Agent"
+      "AI Ticket Agent",
+      "Offline Speech STT/TTS",
+      "Intelligence Cup — TIIm"
     ]
   }
 };
