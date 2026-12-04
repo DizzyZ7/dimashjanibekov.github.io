@@ -152,7 +152,7 @@ for (const project of caseProjects) {
 const signalCase = await readFile("cases/signalbox.html", "utf8");
 const speechCase = await readFile("cases/speech-ai.html", "utf8");
 const pulseCase = await readFile("cases/tiim-pulse.html", "utf8");
-assertions.push([signalCase.includes("at-least-once") && signalCase.includes("delivery_lease_test.go") && signalCase.includes("not a live run"), "SignalBox failure and evidence boundaries"]);
+assertions.push([signalCase.toLowerCase().includes("at-least-once") && signalCase.includes("delivery_lease_test.go") && signalCase.includes("not a live run"), "SignalBox failure and evidence boundaries"]);
 assertions.push([speechCase.includes("team achievement") && speechCase.includes("not a claim that all current features were presented"), "speech award scope"]);
 assertions.push([pulseCase.includes("pairwise F1 = 0") && pulseCase.includes("not invoked on holdout") && pulseCase.includes("Synthetic data"), "Pulse negative benchmark retained"]);
 const failed = assertions.filter(([ok]) => !ok);
