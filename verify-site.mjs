@@ -13,6 +13,10 @@ const requiredFiles = [
   "robots.txt",
   "sitemap.xml",
   "cases/dota-exchange.html",
+  "cases/chainscribe.html",
+  "cases/rag-orchestrator.html",
+  "cases/qa-e2e.html",
+  "cases/verdictmesh.html",
   "cases/pokepulse.html",
   "cases/demos.js",
   "cases/zvuk.html",
@@ -161,7 +165,7 @@ function exerciseRole(role, query = "", skill = "", reset = false) {
 for (const role of ["all", ...Object.keys(roleMap), "constructor", "unknown"]) {
   assertions.push([exerciseRole(role), "runtime role filtering: " + role]);
 }
-for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum", "pokepulse"]) {
+for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum", "pokepulse", "chainscribe", "rag-orchestrator", "qa-e2e", "verdictmesh"]) {
   const page = await readFile("cases/" + slug + ".html", "utf8");
   assertions.push([page.includes('id="architecture"') && page.includes('id="evidence"') && page.includes("CURRENT LIMITATIONS") && page.includes("data-en="), "bilingual evidence and limitations: " + slug]);
   assertions.push([html.includes("cases/" + slug + ".html") && sitemap.includes("cases/" + slug + ".html"), "case discovery: " + slug]);
@@ -209,6 +213,18 @@ for(const url of caseUrls){
 for(const role of Object.keys(roleMap)) assertions.push([indexPage.includes("index.html?role="+role+"#roles"),"review route: "+role]);
 const scripts = [...html.matchAll(/<script src="([^"]+)"([^>]*)>/g)];
 assertions.push([scripts.length===3 && scripts.every(s=>s[2].includes("defer")) && scripts[0][1].startsWith("projects.js") && scripts[1][1].startsWith("script.js") && scripts[2][1].startsWith("cases/case.js"),"deferred scripts with language-first initialization"]);
+for (const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh"]) {
+  const page=await readFile("cases/"+slug+".html","utf8");
+  assertions.push([page.includes('id="review"') && (page.match(/<details class="project-details">/g)||[]).length===3 && page.includes("proposed checks are not claimed") && indexPage.includes('href="cases/'+slug+'.html#review"'),"technical review questions and boundaries: "+slug]);
+}
+const rag=await readFile("cases/rag-orchestrator.html","utf8");
+const chain=await readFile("cases/chainscribe.html","utf8");
+const qa=await readFile("cases/qa-e2e.html","utf8");
+const verdict=await readFile("cases/verdictmesh.html","utf8");
+assertions.push([rag.includes("not atomic") && rag.includes("returns in_progress") && rag.includes("no renewal"),"RAG delivery limitations"]);
+assertions.push([chain.includes("not measured coverage") && chain.includes("not actual concurrent execution"),"ChainScribe evidence boundaries"]);
+assertions.push([qa.includes("skips when unavailable") && qa.includes("not a fresh browser/database run"),"QA readiness limitations"]);
+assertions.push([verdict.includes("no financial performance is claimed") && verdict.includes("HTTP-date Retry-After is not parsed"),"VerdictMesh paper-mode boundaries"]);
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
   for (const [, label] of failed) console.error(`FAIL: ${label}`);
