@@ -23,7 +23,7 @@
         summary.append(heading, description, link);
       }
     }
-    $("[data-role-link]").forEach(link => {
+    $$("[data-role-link]").forEach(link => {
       if (link.dataset.roleLink === (activeRole ? requestedRole : "all")) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
@@ -77,9 +77,9 @@
 
   function renderProjects() {
     const activeNames = new Set(visibleProjects.map(project => project.name));
-    $(".case-spotlight[data-project]").forEach(card => { card.hidden = !activeNames.has(card.dataset.project); });
+    $$(".case-spotlight[data-project]").forEach(card => { card.hidden = !activeNames.has(card.dataset.project); });
     const spotlights = $(".case-spotlights");
-    if (spotlights) spotlights.hidden = !$(".case-spotlight[data-project]", spotlights).some(card => !card.hidden);
+    if (spotlights) spotlights.hidden = !$$(".case-spotlight[data-project]", spotlights).some(card => !card.hidden);
     const featured = $("#featured");
     const selected = $("#selected");
     if (!featured || !selected) return;
