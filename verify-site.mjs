@@ -41,6 +41,11 @@ runInNewContext(projects, context, { timeout: 1000 });
 const roleMap = context.window.PORTFOLIO_ROLES;
 const names = context.window.PORTFOLIO_PROJECTS.map(p => p.name);
 const assertions = [
+  [html.includes('id="achievements"') && html.includes('href="#achievements"'), "achievement section discoverability"],
+  [html.includes('data-achievement="speech"') && html.includes("1-е место · команда Zero Downtime") && html.includes("отдельный диплом пока не опубликован"), "speech award attribution"],
+  [html.includes('data-achievement="alfa"') && html.includes("https://alfactf.ru/certificate/9WVRSqnF"), "CTF certificate link"],
+  [html.includes('data-achievement="gazprom"') && html.includes("Участник · 2026 · команда «ТИИм»") && html.includes("не коммерческое внедрение"), "competition participation distinction"],
+  [roleMap.ai.projects.includes("Offline Speech STT/TTS") && roleMap.ai.projects.includes("Intelligence Cup — TIIm"), "AI role competition projects"],
   [!script.includes("Senior Backend"), "no stale JS positioning"],
   [html.includes("English C1") && !html.includes("English B2"), "CV language alignment"],
   [new Set(names).size === names.length, "unique project names"],
