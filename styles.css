@@ -1126,3 +1126,11 @@ footer {
 @media(max-width:900px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.review-grid{grid-template-columns:1fr}.review-card{padding:16px}}
 @media print{.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-card{break-inside:avoid}}
+
+/* Short first-review route; independent of the full role-filtered catalog. */
+.curated-section{padding:40px 0 52px;border-bottom:1px solid var(--line)}
+.curated-section h2{font-size:clamp(28px,4vw,46px);margin:8px 0 12px;line-height:1.15}
+.curated-intro{max-width:760px;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.curated-grid{margin-bottom:20px}
+.curated-card{min-height:180px}
+@media(max-width:560px){.curated-section{padding:32px 0}.curated-card{min-height:0}}
