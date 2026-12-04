@@ -228,15 +228,19 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "TelcoNet Guardian",
+    caseStudy: "cases/telconet.html",
     repo: "TelcoNet-Guardian",
+    stack: ["Python", "asyncio", "ICMP", "Prometheus", "FastAPI"],
     category: "Network Automation / Monitoring",
     featured: false,
-    ru: { summary: "Async monitoring/automation для ICMP/TCP, BGP, SNMP и SLA с Prometheus/Grafana и операционными alert-сценариями." },
-    en: { summary: "Async monitoring and automation for ICMP/TCP, BGP, SNMP and SLAs with Prometheus/Grafana and operational alert flows." }
+    ru: { summary: "Прототип ICMP-мониторинга с asyncio и Prometheus. Обнаружен дефект SLA-экспорта; активные BGP/SNMP-проверки и готовность к эксплуатации не подтверждены." },
+    en: { summary: "Asyncio ICMP monitoring prototype with Prometheus. SLA export defect identified; active BGP/SNMP polling and operational readiness remain unverified." }
   },
   {
     name: "Dodo CV Table Detector",
+    caseStudy: "cases/dodo-cv.html",
     repo: "dodo-cv-table-detector",
+    stack: ["Python", "OpenCV", "NumPy", "Pandas"],
     category: "Computer Vision",
     featured: false,
     ru: { summary: "Lightweight OpenCV pipeline для occupancy states по ROI/background modeling с temporal smoothing, event timeline и CSV/JSON export." },
@@ -319,6 +323,8 @@ window.PORTFOLIO_PROJECTS = [
 },
 {
   "name": "CargoPulse",
+  "caseStudy": "cases/cargopulse.html",
+  "stack": [".NET 10", "C#", "Aspire", "PostgreSQL", "RabbitMQ", "OpenTelemetry"],
   "repo": "CargoPulse",
   "category": ".NET / Platform Foundation",
   "featured": false,
@@ -448,6 +454,30 @@ window.PORTFOLIO_PROJECTS = [
   "en": {
     "summary": "Async HTTP client with bounded retries, deterministic risk policy and MockTransport tests. Paper-only per project documentation; no returns claimed."
   }
+},
+{
+  "name": "LexForge AI",
+  "caseStudy": "cases/lexforge.html",
+  "url": null,
+  "category": "Document AI / LegalTech MVP",
+  "featured": false,
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Next.js"
+  ],
+  "status": {
+    "ru": "closed source · early MVP",
+    "en": "closed source · early MVP"
+  },
+  "ru": {
+    "summary": "Закрытый ранний MVP: подготовка корпуса, контроль источников, бюджет контекста и валидация ссылок. Не сервис юридических консультаций."
+  },
+  "en": {
+    "summary": "Private early MVP: corpus preparation, source controls, context budgets and citation validation. Not a legal advice service."
+  }
 }
 ];
 
@@ -463,7 +493,8 @@ window.PORTFOLIO_ROLES = {
       "WorkNest API",
       "HomeLedger",
       "PokePulse",
-      "VerdictMesh"
+      "VerdictMesh",
+      "LexForge AI"
     ],
     "cv": "backend"
   },
@@ -479,7 +510,8 @@ window.PORTFOLIO_ROLES = {
       "ForgeQuorum",
       "Offline Speech STT/TTS",
       "PokePulse",
-      "Intelligent Support Orchestrator"
+      "Intelligent Support Orchestrator",
+      "Dodo CV Table Detector"
     ],
     "cv": "automation"
   },
@@ -530,7 +562,8 @@ window.PORTFOLIO_ROLES = {
       "Sentinel",
       "ChainScribe API",
       "StormRelay",
-      "Dota Exchange"
+      "Dota Exchange",
+      "LexForge AI"
     ]
   },
   "ai": {
@@ -545,7 +578,8 @@ window.PORTFOLIO_ROLES = {
       "AI Ticket Agent",
       "Offline Speech STT/TTS",
       "Intelligence Cup — TIIm",
-      "VerdictMesh"
+      "VerdictMesh",
+      "LexForge AI"
     ]
   }
 };
@@ -563,7 +597,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "WorkNest API",
       "HomeLedger",
       "PokePulse",
-      "VerdictMesh"
+      "VerdictMesh",
+      "LexForge AI"
     ],
     "proof": "Zvuk · SQL queue",
     "url": "cases/zvuk.html"
@@ -580,7 +615,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Concierge Lead Gen Bot",
       "Offline Speech STT/TTS",
       "PokePulse",
-      "Intelligent Support Orchestrator"
+      "Intelligent Support Orchestrator",
+      "Dodo CV Table Detector"
     ],
     "proof": "SignalBox · delivery history",
     "url": "cases/signalbox.html"
@@ -610,7 +646,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Sentinel",
       "StormRelay",
       "ChainScribe API",
-      "Dota Exchange"
+      "Dota Exchange",
+      "LexForge AI"
     ],
     "proof": "Sentinel · baseline / SARIF",
     "url": "cases/sentinel.html"
@@ -643,7 +680,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Dodo CV Table Detector",
       "Concierge Lead Gen Bot",
       "AI Ticket Agent",
-      "VerdictMesh"
+      "VerdictMesh",
+      "LexForge AI"
     ],
     "proof": "Pulse · evaluation",
     "url": "cases/tiim-pulse.html"
