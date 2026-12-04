@@ -13,6 +13,8 @@ const requiredFiles = [
   "sitemap.xml",
   "cases/dota-exchange.html",
   "cases/zvuk.html",
+  "cases/sentinel.html",
+  "cases/forgequorum.html",
   "cases/signalbox.html",
   "cases/speech-ai.html",
   "cases/tiim-pulse.html",
@@ -107,23 +109,36 @@ for (const slug of ["vinflow", "stormrelay", "catoku"]) {
   for (const [ok, label] of checks) assertions.push([ok, `${slug}: ${label}`]);
 }
 // Execute the real rendering script in a minimal DOM harness, not a string-only check.
-function exerciseRole(role) {
-  const node = (dataset = {}) => ({ dataset, hidden: false, innerHTML: "", textContent: "", attrs: {}, replaceChildren() {}, append() {}, addEventListener() {}, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } });
+function exerciseRole(role, query = "", skill = "", reset = false) {
+  const node = (dataset = {}) => ({ dataset, hidden: false, innerHTML: "", textContent: "", attrs: {}, replaceChildren() {}, append() {}, events: {}, value: "", addEventListener(k, fn) { this.events[k] = fn; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } });
   const featured = node(), selected = node(), more = node(), summary = node();
   const links = ["all", ...Object.keys(roleMap)].map(roleLink => node({roleLink}));
   const cards = [...html.matchAll(/class="case-spotlight" data-project="([^"]+)"/g)].map(match => node({project:match[1]}));
   const spotlights = node();
-  const single = {"#featured": featured, "#selected": selected, ".more-work": more, "#role-summary": summary, ".case-spotlights": spotlights};
+  const search = node(), clear = node(), count = node(), empty = node();
+  const skills = context.window.PORTFOLIO_COMPETENCIES.map(item => node({competency:item.id}));
+  const single = {"#featured": featured, "#selected": selected, ".more-work": more, "#role-summary": summary, ".case-spotlights": spotlights, "#project-search":search, "#clear-project-filters":clear, "#project-count":count, "#project-empty":empty};
   const document = {
     documentElement: {}, title: "",
     createElement: () => node(),
     querySelector: key => single[key] || null,
-    querySelectorAll: key => key === "[data-role-link]" ? links : key === ".case-spotlight[data-project]" ? cards : []
+    querySelectorAll: key => key === "[data-competency]" ? skills : key === "[data-role-link]" ? links : key === ".case-spotlight[data-project]" ? cards : []
   };
   spotlights.querySelectorAll = key => document.querySelectorAll(key);
   runInNewContext(script, {window: context.window, document, location: {search: "?role=" + role}, URLSearchParams, localStorage: {getItem: () => "ru"}}, {timeout: 1000});
+  if (skill) skills.find(item => item.dataset.competency === skill).events.click();
+  search.value = query;
+  search.events.input();
+  if (reset) clear.events.click();
   const selectedRole = Object.hasOwn(roleMap, role) ? roleMap[role] : null;
-  const expected = selectedRole ? selectedRole.projects : names;
+  const base = selectedRole ? selectedRole.projects : names;
+  const selectedSkill = !reset && skill ? context.window.PORTFOLIO_COMPETENCIES.find(item => item.id === skill) : null;
+  const terms = reset ? [] : query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const expected = base.filter(name => {
+    const p = context.window.PORTFOLIO_PROJECTS.find(item => item.name === name);
+    const hay = [p.name,p.repo,p.category,...(p.stack||[]),...Object.values(p.ru||{}),...Object.values(p.en||{})].join(" ").toLowerCase();
+    return (!selectedSkill || selectedSkill.projects.includes(name)) && terms.every(term => hay.includes(term));
+  });
   const visible = cards.filter(card => !card.hidden).map(card => card.dataset.project);
   const expectedCards = cards.map(card => card.dataset.project).filter(name => expected.includes(name));
   const expectedDetailed = context.window.PORTFOLIO_PROJECTS.filter(p => p.featured && expected.includes(p.name));
@@ -134,12 +149,15 @@ function exerciseRole(role) {
     spotlights.hidden === (expectedCards.length === 0) &&
     featured.hidden === (expectedDetailed.length === 0) && more.hidden === (expectedCompact.length === 0) &&
     expectedDetailed.every(p => featured.innerHTML.includes(p.name)) &&
-    expectedCompact.every(p => selected.innerHTML.includes(p.name));
+    expectedCompact.every(p => selected.innerHTML.includes(p.name)) &&
+    context.window.PORTFOLIO_PROJECTS.filter(p => !expected.includes(p.name)).every(p => !(featured.innerHTML + selected.innerHTML).includes("<h3>" + p.name + "</h3>")) &&
+    count.textContent === "Проекты: " + expected.length + " из " + base.length && empty.hidden === (expected.length !== 0) &&
+    skills.every(button => button.attrs["aria-pressed"] === String(Boolean(selectedSkill && button.dataset.competency === selectedSkill.id))) && (!reset || search.value === "");
 }
 for (const role of ["all", ...Object.keys(roleMap), "constructor", "unknown"]) {
   assertions.push([exerciseRole(role), "runtime role filtering: " + role]);
 }
-for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse"]) {
+for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum"]) {
   const page = await readFile("cases/" + slug + ".html", "utf8");
   assertions.push([page.includes('id="architecture"') && page.includes('id="evidence"') && page.includes("CURRENT LIMITATIONS") && page.includes("data-en="), "bilingual evidence and limitations: " + slug]);
   assertions.push([html.includes("cases/" + slug + ".html") && sitemap.includes("cases/" + slug + ".html"), "case discovery: " + slug]);
@@ -155,6 +173,15 @@ const pulseCase = await readFile("cases/tiim-pulse.html", "utf8");
 assertions.push([signalCase.toLowerCase().includes("at-least-once") && signalCase.includes("delivery_lease_test.go") && signalCase.includes("not a live run"), "SignalBox failure and evidence boundaries"]);
 assertions.push([speechCase.includes("team achievement") && speechCase.includes("not a claim that all current features were presented"), "speech award scope"]);
 assertions.push([pulseCase.includes("pairwise F1 = 0") && pulseCase.includes("not invoked on holdout") && pulseCase.includes("Synthetic data"), "Pulse negative benchmark retained"]);
+const map = context.window.PORTFOLIO_COMPETENCIES;
+assertions.push([map.length === 7 && new Set(map.map(c => c.id)).size === 7 && map.every(c => c.projects.length && c.projects.every(n => names.includes(n)) && html.includes('data-competency="' + c.id + '"')), "competency references"]);
+for (const c of map) {
+  await access(c.url.split("#")[0]);
+  assertions.push([exerciseRole("all", "", c.id), "competency filter: " + c.id]);
+}
+for (const args of [["all","POSTGRESQL"],["all","Python PostgreSQL"],["all","очередь"],["all","<script>alert(1)</script>"],["all","zzzz_no_match"],["security","","ai"],["backend","PostgreSQL","backend"],["all","nonexistent","security",true]]) {
+  assertions.push([exerciseRole(...args), "search/combined/reset: " + JSON.stringify(args)]);
+}
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
   for (const [, label] of failed) console.error(`FAIL: ${label}`);
