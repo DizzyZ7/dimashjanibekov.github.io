@@ -32,6 +32,7 @@ window.PORTFOLIO_PROJECTS = [
 },
 {
   "name": "Zvuk",
+  "caseStudy": "cases/zvuk.html",
   "repo": "Zvuk",
   "category": "Python / Async Automation",
   "status": {
