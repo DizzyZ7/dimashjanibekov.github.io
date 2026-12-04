@@ -110,7 +110,7 @@ try {
   await evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
   assert.equal(await evaluate("document.querySelector('#nav-menu').getAttribute('aria-expanded')"),"false");
   assert.equal(await evaluate("document.activeElement.id"),"nav-menu");
-  await evaluate("document.querySelector('#nav-menu').click(); document.querySelector('.nav__links a[href="#systems"]').click()");
+  await evaluate("document.querySelector('#nav-menu').click(); document.querySelector('.nav__links a[href=\"#systems\"]').click()");
   assert.equal(await evaluate("document.querySelector('#nav-menu').getAttribute('aria-expanded')"),"false");
   await evaluate("document.querySelector('#lang').click()");
   assert.equal(await evaluate("document.documentElement.lang"),"en");
