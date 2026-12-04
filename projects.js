@@ -157,6 +157,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "SignalBox",
+    caseStudy: "cases/signalbox.html",
     repo: "SignalBox",
     category: "Go / Integration Platform",
     status: {
@@ -358,6 +359,7 @@ window.PORTFOLIO_PROJECTS = [
 },
 {
   "name": "Offline Speech STT/TTS",
+    "caseStudy": "cases/speech-ai.html",
   "repo": "voice_project_rhvoice",
   "category": "Speech AI / Industrial Automation",
   "featured": false,
@@ -374,6 +376,7 @@ window.PORTFOLIO_PROJECTS = [
 },
 {
   "name": "Intelligence Cup — TIIm",
+    "caseStudy": "cases/tiim-pulse.html",
   "repo": "GAZPROM_Intelligence_Cup_2026",
   "category": "Team Competition / AI & Product Analytics",
   "featured": false,
