@@ -192,6 +192,27 @@ try {
   await demo("signalbox",[{id:"retry",states:["received","queued","processing","http_503","retry_scheduled","processing","http_200","sent"]},{id:"lease",states:["queued","processing","unknown","lease_recovered","processing","stale_rejected","sent"]}]);
   await demo("zvuk",[{id:"duplicate",states:["request","reserved","duplicate","queued","processing","delivered"]},{id:"recovery",states:["queued","processing","interrupted","lease_expired","processing","delivered"]}]);
   await demo("dota-exchange",[{id:"settle",states:["available","hold","pending","settled","duplicate_ignored"],balances:[[100,0,0],[0,100,0],[0,100,0],[0,0,100],[0,0,100]]},{id:"refund",states:["available","hold","pending","refunded","duplicate_ignored"],balances:[[100,0,0],[0,100,0],[0,100,0],[100,0,0],[100,0,0]]}],true);
+  await navigate("/engineering.html");
+  assert.equal(await evaluate("document.documentElement.lang"),"en");
+  assert.equal(await evaluate("document.querySelector('#theme-control').textContent"),"Dark");
+  await layout(390,".nav__inner,.review-grid,.review-card");
+  assert.equal(await evaluate("document.querySelectorAll('#review-paths .review-card').length"),7);
+  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),13);
+  await viewport(1440);
+  await layout(1440,".nav__inner,.review-grid,.review-card");
+  await navigate("/index.html");
+  assert.equal(await evaluate("document.documentElement.lang"),"en");
+  assert.equal(await evaluate("document.querySelector('#theme-control').textContent"),"Dark");
+  const perf=await evaluate(`(() => {
+    const n=performance.getEntriesByType("navigation")[0];
+    const resources=performance.getEntriesByType("resource").filter(r=>r.name.startsWith(location.origin));
+    return {documentBytes:n.decodedBodySize,resourceBytes:resources.reduce((a,r)=>a+r.decodedBodySize,0),resources:resources.length,domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),loadMs:Math.round(n.loadEventEnd)};
+  })()`);
+  assert.ok(perf.documentBytes>0 && perf.resourceBytes>0,"local resource measurement");
+  assert.ok(perf.documentBytes<=150000 && perf.documentBytes+perf.resourceBytes<=1500000,"local page byte budget: "+JSON.stringify(perf));
+  console.log("OK: local navigation measurements "+JSON.stringify(perf));
+  console.log("OK: static review index, mobile/desktop and persisted language");
+  await viewport(390);
   await navigate("/cases/pokepulse.html");
   await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.cs-limits");
   console.log("OK: PokePulse mobile case");

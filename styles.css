@@ -1112,3 +1112,17 @@ footer {
   .theme-control,.nav-menu{display:none!important}
   .project-details{break-inside:avoid}
 }
+
+/* Review paths remain crawlable and usable without JavaScript. */
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.review-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-wrap:anywhere}
+.review-card h3{margin:0;font:600 19px/1.35 var(--sans)}
+.review-card small{font:11px/1.6 var(--mono);color:var(--accent)}
+.review-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.review-card ol{margin:0;padding-left:22px;line-height:1.8}
+.review-card li a,.review-card h3 a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+.review-card .text-link{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px}
+.review-card .text-link:last-child{margin-top:auto}
+@media(max-width:900px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.review-grid{grid-template-columns:1fr}.review-card{padding:16px}}
+@media print{.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-card{break-inside:avoid}}

@@ -3,6 +3,7 @@ import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
   "index.html",
+  "engineering.html",
   "styles.css",
   "script.js",
   "projects.js",
@@ -193,6 +194,21 @@ for (const slug of ["dota-exchange", "zvuk", "signalbox"]) {
   const project = context.window.PORTFOLIO_PROJECTS.find(p => p.caseStudy === "cases/" + slug + ".html");
   assertions.push([project?.interactiveDemo === true && page.includes('id="interactive-demo"') && page.includes('src="demos.js"') && page.includes("Educational"), "local simulation and disclaimer: " + slug]);
 }
+const indexPage = await readFile("engineering.html","utf8");
+const profileJson = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const indexJson = JSON.parse(indexPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const caseUrls = [...sitemap.matchAll(/<loc>([^<]+\/cases\/[^<]+\.html)<\/loc>/g)].map(m=>m[1]);
+assertions.push([profileJson["@type"]==="ProfilePage" && profileJson.mainEntity["@type"]==="Person" && profileJson.mainEntity.image.endsWith(".webp"),"profile structured metadata"]);
+assertions.push([indexJson["@type"]==="CollectionPage" && indexJson.mainEntity["@type"]==="ItemList" && indexJson.mainEntity.itemListElement.length===caseUrls.length,"index structured metadata"]);
+assertions.push([html.includes('href="engineering.html"') && sitemap.includes("/engineering.html") && indexPage.includes('rel="canonical"'),"index discovery and canonical"]);
+for(const url of caseUrls){
+  const path=url.split("/dimashjanibekov.github.io/")[1];
+  const page=await readFile(path,"utf8");
+  assertions.push([indexPage.includes('href="'+path+'"') && indexJson.mainEntity.itemListElement.some(x=>x.url===url) && page.includes('id="evidence"'),"static evidence index: "+path]);
+}
+for(const role of Object.keys(roleMap)) assertions.push([indexPage.includes("index.html?role="+role+"#roles"),"review route: "+role]);
+const scripts = [...html.matchAll(/<script src="([^"]+)"([^>]*)>/g)];
+assertions.push([scripts.length===3 && scripts.every(s=>s[2].includes("defer")) && scripts[0][1].startsWith("projects.js") && scripts[1][1].startsWith("script.js") && scripts[2][1].startsWith("cases/case.js"),"deferred scripts with language-first initialization"]);
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
   for (const [, label] of failed) console.error(`FAIL: ${label}`);
