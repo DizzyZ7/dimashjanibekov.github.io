@@ -112,6 +112,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "ChainScribe API",
+    caseStudy: "cases/chainscribe.html",
     repo: "ChainScribe-API",
     category: "Python / Security-Focused Backend",
     status: {
@@ -184,12 +185,13 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "Intelligent Support Orchestrator",
+    caseStudy: "cases/rag-orchestrator.html",
     repo: "Intelligent-Support-Orchestrator-with-RAG-Async-Processing",
     category: "AI Backend / RAG",
     status: { ru: "public · reproducible local stack", en: "public · reproducible local stack" },
     featured: false,
-    ru: { summary: "RAG backend: FastAPI принимает запросы, Celery/Redis выносят тяжелую обработку из request lifecycle, Qdrant хранит векторный контекст внутренней базы знаний." },
-    en: { summary: "A RAG backend where FastAPI accepts requests, Celery/Redis move heavy work outside the request lifecycle and Qdrant stores vector context from an internal knowledge base." }
+    ru: { summary: "FastAPI, Celery/Redis, Qdrant и приватные заметки Zendesk. Redis lease, marker и ограниченные повторы; качество retrieval и гарантии доставки требуют отдельной проверки." },
+    en: { summary: "FastAPI, Celery/Redis, Qdrant and private Zendesk notes. Tokenized leases, markers and bounded retries; retrieval quality and delivery guarantees require separate verification." }
   },
   {
     name: "WTF / Work Task Flow",
@@ -201,6 +203,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "QA Microservices E2E",
+    caseStudy: "cases/qa-e2e.html",
     repo: "qa-microservices-e2e-playwright-py",
     category: "Quality / Reliability",
     featured: false,
@@ -420,6 +423,31 @@ window.PORTFOLIO_PROJECTS = [
   "en": {
     "summary": "Game backend: Living World, transactional encounter waves, deadline-driven scheduling and concurrent capture. Privacy-safe private source review."
   }
+},
+{
+  "name": "VerdictMesh",
+  "caseStudy": "cases/verdictmesh.html",
+  "repo": "verdictmesh",
+  "category": "Reliability / Decision Systems",
+  "featured": false,
+  "stack": [
+    "Python",
+    "FastAPI",
+    "httpx",
+    "Pytest",
+    "SQLAlchemy",
+    "mypy"
+  ],
+  "status": {
+    "ru": "public · paper-only project",
+    "en": "public · paper-only project"
+  },
+  "ru": {
+    "summary": "Асинхронный HTTP-клиент с ограниченными повторами, детерминированная политика риска и тесты MockTransport. Только paper-mode по документации; доходность не заявляется."
+  },
+  "en": {
+    "summary": "Async HTTP client with bounded retries, deterministic risk policy and MockTransport tests. Paper-only per project documentation; no returns claimed."
+  }
 }
 ];
 
@@ -434,7 +462,8 @@ window.PORTFOLIO_ROLES = {
       "Dota Exchange",
       "WorkNest API",
       "HomeLedger",
-      "PokePulse"
+      "PokePulse",
+      "VerdictMesh"
     ],
     "cv": "backend"
   },
@@ -449,7 +478,8 @@ window.PORTFOLIO_ROLES = {
       "Concierge Lead Gen Bot",
       "ForgeQuorum",
       "Offline Speech STT/TTS",
-      "PokePulse"
+      "PokePulse",
+      "Intelligent Support Orchestrator"
     ],
     "cv": "automation"
   },
@@ -475,7 +505,8 @@ window.PORTFOLIO_ROLES = {
       "TelcoNet Guardian",
       "SignalBox",
       "CargoPulse",
-      "Zvuk"
+      "Zvuk",
+      "VerdictMesh"
     ]
   },
   "qa": {
@@ -513,7 +544,8 @@ window.PORTFOLIO_ROLES = {
       "Dodo CV Table Detector",
       "AI Ticket Agent",
       "Offline Speech STT/TTS",
-      "Intelligence Cup — TIIm"
+      "Intelligence Cup — TIIm",
+      "VerdictMesh"
     ]
   }
 };
@@ -530,7 +562,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Dota Exchange",
       "WorkNest API",
       "HomeLedger",
-      "PokePulse"
+      "PokePulse",
+      "VerdictMesh"
     ],
     "proof": "Zvuk · SQL queue",
     "url": "cases/zvuk.html"
@@ -546,7 +579,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Dota Exchange",
       "Concierge Lead Gen Bot",
       "Offline Speech STT/TTS",
-      "PokePulse"
+      "PokePulse",
+      "Intelligent Support Orchestrator"
     ],
     "proof": "SignalBox · delivery history",
     "url": "cases/signalbox.html"
@@ -561,7 +595,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "SignalBox",
       "Zvuk",
       "TelcoNet Guardian",
-      "CargoPulse"
+      "CargoPulse",
+      "VerdictMesh"
     ],
     "proof": "StormRelay · incident response",
     "url": "cases/stormrelay.html"
@@ -607,7 +642,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Intelligent Support Orchestrator",
       "Dodo CV Table Detector",
       "Concierge Lead Gen Bot",
-      "AI Ticket Agent"
+      "AI Ticket Agent",
+      "VerdictMesh"
     ],
     "proof": "Pulse · evaluation",
     "url": "cases/tiim-pulse.html"
