@@ -13,6 +13,9 @@ const requiredFiles = [
   "sitemap.xml",
   "cases/dota-exchange.html",
   "cases/zvuk.html",
+  "cases/signalbox.html",
+  "cases/speech-ai.html",
+  "cases/tiim-pulse.html",
   "cases/horeca-integrations.html",
   "cases/medclick.html",
   "cv/backend-ru.md",
@@ -108,7 +111,7 @@ function exerciseRole(role) {
   const node = (dataset = {}) => ({ dataset, hidden: false, innerHTML: "", textContent: "", attrs: {}, replaceChildren() {}, append() {}, addEventListener() {}, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } });
   const featured = node(), selected = node(), more = node(), summary = node();
   const links = ["all", ...Object.keys(roleMap)].map(roleLink => node({roleLink}));
-  const cards = ["Dota Exchange", "Zvuk", "VINFLOW", "StormRelay", "Catoku"].map(project => node({project}));
+  const cards = [...html.matchAll(/class="case-spotlight" data-project="([^"]+)"/g)].map(match => node({project:match[1]}));
   const spotlights = node();
   const single = {"#featured": featured, "#selected": selected, ".more-work": more, "#role-summary": summary, ".case-spotlights": spotlights};
   const document = {
@@ -136,11 +139,22 @@ function exerciseRole(role) {
 for (const role of ["all", ...Object.keys(roleMap), "constructor", "unknown"]) {
   assertions.push([exerciseRole(role), "runtime role filtering: " + role]);
 }
-for (const slug of ["zvuk", "horeca-integrations", "medclick"]) {
+for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse"]) {
   const page = await readFile("cases/" + slug + ".html", "utf8");
   assertions.push([page.includes('id="architecture"') && page.includes('id="evidence"') && page.includes("CURRENT LIMITATIONS") && page.includes("data-en="), "bilingual evidence and limitations: " + slug]);
   assertions.push([html.includes("cases/" + slug + ".html") && sitemap.includes("cases/" + slug + ".html"), "case discovery: " + slug]);
 }
+const caseProjects = context.window.PORTFOLIO_PROJECTS.filter(p => p.caseStudy);
+for (const project of caseProjects) {
+  await access(project.caseStudy);
+  assertions.push([html.includes('data-project="' + project.name + '" href="' + project.caseStudy + '"') && sitemap.includes(project.caseStudy), "catalog case mapping: " + project.name]);
+}
+const signalCase = await readFile("cases/signalbox.html", "utf8");
+const speechCase = await readFile("cases/speech-ai.html", "utf8");
+const pulseCase = await readFile("cases/tiim-pulse.html", "utf8");
+assertions.push([signalCase.toLowerCase().includes("at-least-once") && signalCase.includes("delivery_lease_test.go") && signalCase.includes("not a live run"), "SignalBox failure and evidence boundaries"]);
+assertions.push([speechCase.includes("team achievement") && speechCase.includes("not a claim that all current features were presented"), "speech award scope"]);
+assertions.push([pulseCase.includes("pairwise F1 = 0") && pulseCase.includes("not invoked on holdout") && pulseCase.includes("Synthetic data"), "Pulse negative benchmark retained"]);
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
   for (const [, label] of failed) console.error(`FAIL: ${label}`);
