@@ -250,7 +250,7 @@ for(const [name,slug,needle] of [["JANQOR","janqor","github.com/DizzyZ7/JANQOR"]
   assertions.push([item && item.url===null && !item.repo && !page.includes(needle) && page.includes("Private source review"),"private source boundary: "+name]);
 }
 const autoops=await readFile("cases/autoops.html","utf8");
-assertions.push([autoops.includes("not a trained model") && autoops.includes("without robust escaping")],"AutoOps baseline and template safety"]);
+assertions.push([autoops.includes("not a trained model") && autoops.includes("without robust escaping"),"AutoOps baseline and template safety"]);
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
   for (const [, label] of failed) console.error(`FAIL: ${label}`);
