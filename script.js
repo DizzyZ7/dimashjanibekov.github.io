@@ -76,7 +76,8 @@
   function caseStudyLink(project) {
     if (!project.caseStudy || !/^cases\/[a-z0-9-]+\.html$/.test(project.caseStudy)) return "";
     const label = language === "ru" ? "Подробный кейс ↗" : "Case study ↗";
-    return `<a class="text-link" href="${escapeHtml(project.caseStudy)}">${label}</a>`;
+    const demo = project.interactiveDemo ? `<a class="text-link" href="${escapeHtml(project.caseStudy)}#interactive-demo">${language === "ru" ? "Симуляция ↗" : "Simulation ↗"}</a>` : "";
+    return `<a class="text-link" href="${escapeHtml(project.caseStudy)}">${label}</a>${demo}`;
   }
 
   function projectLink(project, label = project.url ? "Demo ↗" : "GitHub ↗") {
