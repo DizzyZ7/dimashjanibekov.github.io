@@ -12,6 +12,9 @@ const requiredFiles = [
   "robots.txt",
   "sitemap.xml",
   "cases/dota-exchange.html",
+  "cases/zvuk.html",
+  "cases/horeca-integrations.html",
+  "cases/medclick.html",
   "cv/backend-ru.md",
   "cv/automation-ru.md",
   "cv/support-ru.md",
@@ -94,6 +97,44 @@ for (const slug of ["vinflow", "stormrelay", "catoku"]) {
     [!/(?:самозанят|самозанятост|self-employed|ГПХ|ТК\\s*РФ|ИП\\s)/i.test(htmlCase), "no employment arrangement copy"]
   ];
   for (const [ok, label] of checks) assertions.push([ok, `${slug}: ${label}`]);
+}
+// Execute the real rendering script in a minimal DOM harness, not a string-only check.
+function exerciseRole(role) {
+  const node = (dataset = {}) => ({ dataset, hidden: false, innerHTML: "", textContent: "", attrs: {}, replaceChildren() {}, append() {}, addEventListener() {}, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } });
+  const featured = node(), selected = node(), more = node(), summary = node();
+  const links = ["all", ...Object.keys(roleMap)].map(roleLink => node({roleLink}));
+  const cards = ["Dota Exchange", "Zvuk", "VINFLOW", "StormRelay", "Catoku"].map(project => node({project}));
+  const spotlights = node();
+  const single = {"#featured": featured, "#selected": selected, ".more-work": more, "#role-summary": summary, ".case-spotlights": spotlights};
+  const document = {
+    documentElement: {}, title: "",
+    createElement: () => node(),
+    querySelector: key => single[key] || null,
+    querySelectorAll: key => key === "[data-role-link]" ? links : key === ".case-spotlight[data-project]" ? cards : []
+  };
+  spotlights.querySelectorAll = key => document.querySelectorAll(key);
+  runInNewContext(script, {window: context.window, document, location: {search: "?role=" + role}, URLSearchParams, localStorage: {getItem: () => "ru"}}, {timeout: 1000});
+  const selectedRole = Object.hasOwn(roleMap, role) ? roleMap[role] : null;
+  const expected = selectedRole ? selectedRole.projects : names;
+  const visible = cards.filter(card => !card.hidden).map(card => card.dataset.project);
+  const expectedCards = cards.map(card => card.dataset.project).filter(name => expected.includes(name));
+  const expectedDetailed = context.window.PORTFOLIO_PROJECTS.filter(p => p.featured && expected.includes(p.name));
+  const expectedCompact = context.window.PORTFOLIO_PROJECTS.filter(p => !p.featured && expected.includes(p.name));
+  return links.filter(link => link.attrs["aria-current"] === "page").length === 1 &&
+    links.find(link => link.attrs["aria-current"] === "page").dataset.roleLink === (selectedRole ? role : "all") &&
+    JSON.stringify(visible) === JSON.stringify(expectedCards) &&
+    spotlights.hidden === (expectedCards.length === 0) &&
+    featured.hidden === (expectedDetailed.length === 0) && more.hidden === (expectedCompact.length === 0) &&
+    expectedDetailed.every(p => featured.innerHTML.includes(p.name)) &&
+    expectedCompact.every(p => selected.innerHTML.includes(p.name));
+}
+for (const role of ["all", ...Object.keys(roleMap), "constructor", "unknown"]) {
+  assertions.push([exerciseRole(role), "runtime role filtering: " + role]);
+}
+for (const slug of ["zvuk", "horeca-integrations", "medclick"]) {
+  const page = await readFile("cases/" + slug + ".html", "utf8");
+  assertions.push([page.includes('id="architecture"') && page.includes('id="evidence"') && page.includes("CURRENT LIMITATIONS") && page.includes("data-en="), "bilingual evidence and limitations: " + slug]);
+  assertions.push([html.includes("cases/" + slug + ".html") && sitemap.includes("cases/" + slug + ".html"), "case discovery: " + slug]);
 }
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
