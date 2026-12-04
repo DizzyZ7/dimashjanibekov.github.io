@@ -157,6 +157,44 @@ try {
     await layout(390,".nav__inner,.nav__actions,.cs-hero-grid,.cs-aside,.cs-flow,.cs-flow li,.cs-cards article,.cs-limits");
     console.log("OK: case theme and mobile layout "+path);
   }
+  async function demo(slug, cases, ledger = false) {
+    await navigate("/cases/" + slug + ".html", "document.querySelector('[data-demo]')?.dataset.state");
+    await layout(390,".demo-panel,.demo-controls,.demo-graph,.demo-node,.demo-current,.demo-actions,.demo-ledger");
+    for (let i=0;i<cases.length;i++) {
+      const expected = cases[i];
+      await evaluate("(()=>{const s=document.querySelector('[data-scenario]');s.value="+JSON.stringify(String(i))+";s.dispatchEvent(new Event('change',{bubbles:true}));})()");
+      const initial=await evaluate("document.querySelector('[data-demo]').dataset.state");
+      assert.equal(await evaluate("document.querySelector('[data-demo]').dataset.scenarioId"),expected.id);
+      assert.equal(await evaluate("document.querySelector('[data-back]').disabled"),true);
+      for (let n=0;n<expected.states.length;n++) {
+        assert.equal(await evaluate("document.querySelector('[data-demo]').dataset.state"),expected.states[n],slug+" step "+n);
+        assert.equal(await evaluate("document.querySelectorAll('.demo-node[aria-current=step]').length"),1);
+        assert.equal(await evaluate("document.querySelectorAll('[data-log] li').length"),n+1);
+        if(ledger){
+          assert.equal(await evaluate("document.querySelector('[data-ledger]').dataset.total"),"100");
+          assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[data-ledger] strong')).map(n=>Number(n.textContent))"),expected.balances[n]);
+        }
+        if(n<expected.states.length-1) await evaluate("document.querySelector('[data-next]').click()");
+      }
+      assert.equal(await evaluate("document.querySelector('[data-next]').disabled"),true);
+      await evaluate("document.querySelector('[data-back]').click()");
+      assert.equal(await evaluate("document.querySelector('[data-demo]').dataset.state"),expected.states.at(-2));
+      await evaluate("document.querySelector('[data-next]').click()");
+      await evaluate("document.querySelector('#lang').click()");
+      assert.equal(await evaluate("document.documentElement.lang"),"ru");
+      assert.equal(await evaluate("document.querySelector('[data-demo]').dataset.state"),expected.states.at(-1));
+      await evaluate("document.querySelector('#lang').click()");
+      await evaluate("document.querySelector('[data-reset]').click()");
+      assert.equal(await evaluate("document.querySelector('[data-demo]').dataset.state"),initial);
+      console.log("OK: interactive scenario "+slug+"/"+expected.id);
+    }
+  }
+  await demo("signalbox",[{id:"retry",states:["received","queued","processing","http_503","retry_scheduled","processing","http_200","sent"]},{id:"lease",states:["queued","processing","unknown","lease_recovered","processing","stale_rejected","sent"]}]);
+  await demo("zvuk",[{id:"duplicate",states:["request","reserved","duplicate","queued","processing","delivered"]},{id:"recovery",states:["queued","processing","interrupted","lease_expired","processing","delivered"]}]);
+  await demo("dota-exchange",[{id:"settle",states:["available","hold","pending","settled","duplicate_ignored"],balances:[[100,0,0],[0,100,0],[0,100,0],[0,0,100],[0,0,100]]},{id:"refund",states:["available","hold","pending","refunded","duplicate_ignored"],balances:[[100,0,0],[0,100,0],[0,100,0],[100,0,0],[100,0,0]]}],true);
+  await navigate("/cases/pokepulse.html");
+  await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.cs-limits");
+  console.log("OK: PokePulse mobile case");
   await evaluate("document.querySelector('#theme-control').click()");
   assert.equal(await evaluate("localStorage.getItem('portfolio-theme')"),"system");
   assert.equal(await evaluate("document.documentElement.hasAttribute('data-theme')"),false);
