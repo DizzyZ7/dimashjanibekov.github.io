@@ -971,3 +971,7 @@ footer {
 @media(max-width:760px){.case-spotlights{grid-template-columns:1fr}.case-spotlight{min-height:185px}.work__links{grid-column:3}}
 @media(max-width:480px){.work__links{grid-column:2;grid-row:2 / span 2}}
 @media print{.case-spotlights{grid-template-columns:repeat(3,1fr)}.case-spotlight{min-height:130px;color:#000;background:#fff}.case-spotlight>span{color:#444}}
+
+/* Explicit visibility rules for filtered project groups. */
+.case-spotlight[hidden], .case-spotlights[hidden], .featured[hidden], .more-work[hidden] { display: none !important; }
+[data-role-link][aria-current='page'] { outline: 2px solid currentColor; outline-offset: 3px; text-decoration: underline; text-underline-offset: 4px; }
