@@ -22,7 +22,7 @@
     const dark = mode === "dark" || (mode === "system" && Boolean(media?.matches));
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#161918" : "#f4f1ea");
     if (!themeButton) return;
-    const labels = isRu() ? {system:"Авто", light:"Свет", dark:"Тьма"} : {system:"Auto", light:"Light", dark:"Dark"};
+    const labels = isRu() ? {system:"Авто", light:"Светлая", dark:"Темная"} : {system:"Auto", light:"Light", dark:"Dark"};
     const description = isRu() ? "Тема: " + labels[mode] + ". Переключить тему." : "Theme: " + labels[mode] + ". Change theme.";
     themeButton.textContent = labels[mode];
     themeButton.dataset.mode = mode;
