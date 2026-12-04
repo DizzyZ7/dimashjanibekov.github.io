@@ -18,20 +18,41 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0,"127.0.0.1",resolve));
 const base = "http://127.0.0.1:" + server.address().port;
-const profile = await mkdtemp(resolve(tmpdir(),"portfolio-browser-"));
-const browser = spawn(process.env.CHROME_BIN || "google-chrome", ["--headless=new","--no-sandbox","--disable-dev-shm-usage","--no-first-run","--no-default-browser-check","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"], {stdio:"ignore"});
-let launchError;
-browser.on("error", error => { launchError = error; });
 const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
-let ws;
-try {
-  let port;
-  for (let i=0;i<100;i++) {
-    if (launchError) throw launchError;
-    if (browser.exitCode !== null) throw Error("Chrome exited before initialization: " + browser.exitCode);
-    try { port = (await readFile(resolve(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]; break; } catch (_) { await delay(100); }
+let profile, browser, ws;
+async function stopBrowser() {
+  if(browser && browser.exitCode===null && browser.signalCode===null) {
+    const done=new Promise(resolve=>browser.once("exit",resolve));
+    browser.kill("SIGTERM");
+    await Promise.race([done,delay(2000)]);
+    if(browser.exitCode===null && browser.signalCode===null) browser.kill("SIGKILL");
   }
-  assert.ok(port,"Chrome DevTools port");
+  if(profile) await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100}).catch(()=>{});
+  browser=undefined; profile=undefined;
+}
+async function launchBrowser() {
+  for(let attempt=1;attempt<=2;attempt++) {
+    profile=await mkdtemp(resolve(tmpdir(),"portfolio-browser-"));
+    let launchError, stderr="";
+    browser=spawn(process.env.CHROME_BIN || "google-chrome", ["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--disable-background-networking","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"], {stdio:["ignore","ignore","pipe"]});
+    browser.stderr.on("data",chunk=>{stderr=(stderr+chunk.toString()).slice(-5000);});
+    browser.on("error",error=>{launchError=error;});
+    for(let i=0;i<300;i++) {
+      if(launchError || browser.exitCode!==null || browser.signalCode!==null) break;
+      try {
+        const port=(await readFile(resolve(profile,"DevToolsActivePort"),"utf8")).split("\n")[0];
+        if(port) return port;
+      } catch(_) {}
+      await delay(100);
+    }
+    const diagnostic="Chrome startup attempt "+attempt+" failed: "+(launchError?.message || browser.exitCode || browser.signalCode || "DevTools timeout")+"\n"+stderr;
+    console.warn(diagnostic);
+    await stopBrowser();
+    if(attempt===2) throw Error(diagnostic);
+  }
+}
+try {
+  const port=await launchBrowser();
   const targets = await (await fetch("http://127.0.0.1:"+port+"/json/list")).json();
   const target = targets.find(t => t.type === "page");
   assert.ok(target,"browser page");
@@ -143,12 +164,7 @@ try {
   console.log("OK: theme, persistence, accessible navigation, search, disclosure and contrast");
 } finally {
   ws?.close();
-  if(browser.exitCode===null) {
-    const done=new Promise(resolve=>browser.once("exit",resolve)); browser.kill("SIGTERM");
-    await Promise.race([done,delay(2000)]);
-    if(browser.exitCode===null) browser.kill("SIGKILL");
-  }
+  await stopBrowser();
   server.closeAllConnections?.();
   await new Promise(resolve=>server.close(resolve));
-  await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100}).catch(()=>{});
 }
