@@ -279,6 +279,7 @@ window.PORTFOLIO_PROJECTS = [
   },
 {
   "name": "Sentinel",
+  "caseStudy": "cases/sentinel.html",
   "repo": "Sentinel",
   "category": "Security / CLI",
   "featured": false,
@@ -295,6 +296,7 @@ window.PORTFOLIO_PROJECTS = [
 },
 {
   "name": "ForgeQuorum",
+  "caseStudy": "cases/forgequorum.html",
   "repo": "Forge-Quorum",
   "category": "Developer Tooling",
   "featured": false,
@@ -484,3 +486,108 @@ window.PORTFOLIO_ROLES = {
     ]
   }
 };
+
+window.PORTFOLIO_COMPETENCIES = [
+  {
+    "id": "backend",
+    "title": "Backend & Data",
+    "ru": "API, транзакции, конкурентный доступ",
+    "en": "APIs, transactions, concurrency",
+    "projects": [
+      "Zvuk",
+      "ChainScribe API",
+      "Dota Exchange",
+      "WorkNest API",
+      "HomeLedger"
+    ],
+    "proof": "Zvuk · SQL queue",
+    "url": "cases/zvuk.html"
+  },
+  {
+    "id": "integration",
+    "title": "Integration & Automation",
+    "ru": "Webhooks, очереди, автоматизация процессов",
+    "en": "Webhooks, queues, workflow automation",
+    "projects": [
+      "SignalBox",
+      "Zvuk",
+      "Dota Exchange",
+      "Concierge Lead Gen Bot",
+      "Offline Speech STT/TTS"
+    ],
+    "proof": "SignalBox · delivery history",
+    "url": "cases/signalbox.html"
+  },
+  {
+    "id": "reliability",
+    "title": "Reliability & Operations",
+    "ru": "Восстановление, мониторинг, обработка отказов",
+    "en": "Recovery, monitoring, failure handling",
+    "projects": [
+      "StormRelay",
+      "SignalBox",
+      "Zvuk",
+      "TelcoNet Guardian",
+      "CargoPulse"
+    ],
+    "proof": "StormRelay · incident response",
+    "url": "cases/stormrelay.html"
+  },
+  {
+    "id": "security",
+    "title": "Application Security",
+    "ru": "Границы доступа, контроль рисков и секретов",
+    "en": "Access boundaries, risk and secret controls",
+    "projects": [
+      "Sentinel",
+      "StormRelay",
+      "ChainScribe API",
+      "Dota Exchange"
+    ],
+    "proof": "Sentinel · baseline / SARIF",
+    "url": "cases/sentinel.html"
+  },
+  {
+    "id": "quality",
+    "title": "Quality & Testing",
+    "ru": "API, UI и регрессионные проверки",
+    "en": "API, UI and regression checks",
+    "projects": [
+      "QA Microservices E2E",
+      "Sentinel",
+      "Zvuk",
+      "ChainScribe API",
+      "SignalBox"
+    ],
+    "proof": "Zvuk · integration tests",
+    "url": "cases/zvuk.html#evidence"
+  },
+  {
+    "id": "ai",
+    "title": "AI & Speech",
+    "ru": "Локальные модели, речевые сервисы, оценка",
+    "en": "Local models, speech services, evaluation",
+    "projects": [
+      "Offline Speech STT/TTS",
+      "Intelligence Cup — TIIm",
+      "Intelligent Support Orchestrator",
+      "Dodo CV Table Detector",
+      "Concierge Lead Gen Bot",
+      "AI Ticket Agent"
+    ],
+    "proof": "Pulse · evaluation",
+    "url": "cases/tiim-pulse.html"
+  },
+  {
+    "id": "tooling",
+    "title": "Developer Tooling",
+    "ru": "CLI, worktrees, управляемое исполнение",
+    "en": "CLIs, worktrees, controlled execution",
+    "projects": [
+      "ForgeQuorum",
+      "Sentinel"
+    ],
+    "proof": "ForgeQuorum · trust model",
+    "url": "cases/forgequorum.html"
+  }
+];
