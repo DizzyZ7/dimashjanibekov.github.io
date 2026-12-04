@@ -975,3 +975,14 @@ footer {
 /* Explicit visibility rules for filtered project groups. */
 .case-spotlight[hidden], .case-spotlights[hidden], .featured[hidden], .more-work[hidden] { display: none !important; }
 [data-role-link][aria-current='page'] { outline: 2px solid currentColor; outline-offset: 3px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Competition achievements: compact, accessible, text-first. */
+.achievement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.achievement-card { display:flex; flex-direction:column; gap:12px; border:1px solid var(--line); padding:24px; min-width:0; background:var(--surface); }
+.achievement-card h3 { font:400 clamp(24px,3vw,32px)/1.15 var(--serif); margin:0; }
+.achievement-card p { margin:0; line-height:1.65; }
+.achievement-status { color:var(--accent); font:700 12px/1.5 var(--mono); }
+.achievement-tags { color:var(--muted); font:12px/1.5 var(--mono); }
+.achievement-links { display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:auto; padding-top:8px; }
+@media(max-width:900px){.achievement-grid{grid-template-columns:1fr}.achievement-card{padding:20px}}
+@media print{.achievement-grid{display:block}.achievement-card{break-inside:avoid;margin-bottom:12px}}
