@@ -70,22 +70,30 @@
   function projectLink(project, label = project.url ? "Demo ↗" : "GitHub ↗") {
     const url = projectUrl(project);
     if (!url) {
-      return `<span class="project__status">${language === "ru" ? "private / NDA-safe" : "private / NDA-safe"}</span>`;
+      return `<span class="project__status">${language === "ru" ? "private source" : "private source"}</span>`;
     }
     return `<a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   }
 
   function renderProjects() {
+    const activeNames = new Set(visibleProjects.map(project => project.name));
+    $(".case-spotlight[data-project]").forEach(card => { card.hidden = !activeNames.has(card.dataset.project); });
+    const spotlights = $(".case-spotlights");
+    if (spotlights) spotlights.hidden = !$(".case-spotlight[data-project]", spotlights).some(card => !card.hidden);
     const featured = $("#featured");
     const selected = $("#selected");
     if (!featured || !selected) return;
 
+    const detailed = visibleProjects.filter(project => project.featured);
+    const compact = visibleProjects.filter(project => !project.featured);
+    featured.hidden = detailed.length === 0;
+    const more = $(".more-work");
+    if (more) more.hidden = compact.length === 0;
     const labels = language === "en"
       ? ["Problem", "Architecture", "Engineering proof"]
       : ["Задача", "Архитектура", "Инженерное доказательство"];
 
-    featured.innerHTML = visibleProjects
-      .filter(project => project.featured)
+    featured.innerHTML = detailed
       .map((project, index) => {
         const copy = copyFor(project);
         return `
@@ -113,8 +121,7 @@
       })
       .join("");
 
-    selected.innerHTML = visibleProjects
-      .filter(project => !project.featured)
+    selected.innerHTML = compact
       .map(project => {
         const copy = copyFor(project);
         const url = projectUrl(project);
