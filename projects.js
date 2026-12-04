@@ -64,6 +64,7 @@ window.PORTFOLIO_PROJECTS = [
 },
   {
     name: "JANQOR",
+    caseStudy: "cases/janqor.html",
     repo: null,
     url: null,
     category: "B2B SaaS / Operational Control Plane",
@@ -478,6 +479,53 @@ window.PORTFOLIO_PROJECTS = [
   "en": {
     "summary": "Private early MVP: corpus preparation, source controls, context budgets and citation validation. Not a legal advice service."
   }
+},
+{
+  "name": "Social Content Bridge",
+  "caseStudy": "cases/social-bridge.html",
+  "url": null,
+  "category": "Integration / Content Automation",
+  "featured": false,
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Playwright"
+  ],
+  "status": {
+    "ru": "closed source · independent project",
+    "en": "closed source · independent project"
+  },
+  "ru": {
+    "summary": "Закрытый проект синхронизации контента: ручное согласование, SQL-очередь, ревизии и восстановление после остановки. Гарантии внешней доставки требуют проверки."
+  },
+  "en": {
+    "summary": "Private content synchronization project: human review, SQL queue, revisions and restart recovery. External delivery guarantees need verification."
+  }
+},
+{
+  "name": "AutoOps Brain",
+  "caseStudy": "cases/autoops.html",
+  "repo": "autoops-brain",
+  "category": "Support Analytics / Rule-Based Automation",
+  "featured": false,
+  "stack": [
+    "Python",
+    "FastAPI",
+    "Pandas",
+    "Pytest"
+  ],
+  "status": {
+    "ru": "public · rule-based prototype",
+    "en": "public · rule-based prototype"
+  },
+  "ru": {
+    "summary": "Детерминированная нормализация и группировка обращений, частоты категорий и генерация шаблонов. Не обученная NLP-модель; безопасность шаблонов требует проверки."
+  },
+  "en": {
+    "summary": "Deterministic ticket normalization and grouping, category frequencies and template generation. Not a trained NLP model; template safety needs verification."
+  }
 }
 ];
 
@@ -494,7 +542,9 @@ window.PORTFOLIO_ROLES = {
       "HomeLedger",
       "PokePulse",
       "VerdictMesh",
-      "LexForge AI"
+      "LexForge AI",
+      "JANQOR",
+      "Social Content Bridge"
     ],
     "cv": "backend"
   },
@@ -511,7 +561,10 @@ window.PORTFOLIO_ROLES = {
       "Offline Speech STT/TTS",
       "PokePulse",
       "Intelligent Support Orchestrator",
-      "Dodo CV Table Detector"
+      "Dodo CV Table Detector",
+      "JANQOR",
+      "Social Content Bridge",
+      "AutoOps Brain"
     ],
     "cv": "automation"
   },
@@ -524,7 +577,9 @@ window.PORTFOLIO_ROLES = {
       "SignalBox",
       "TelcoNet Guardian",
       "Intelligent Support Orchestrator",
-      "Zvuk"
+      "Zvuk",
+      "JANQOR",
+      "AutoOps Brain"
     ],
     "cv": "support"
   },
@@ -579,7 +634,8 @@ window.PORTFOLIO_ROLES = {
       "Offline Speech STT/TTS",
       "Intelligence Cup — TIIm",
       "VerdictMesh",
-      "LexForge AI"
+      "LexForge AI",
+      "AutoOps Brain"
     ]
   }
 };
@@ -598,7 +654,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "HomeLedger",
       "PokePulse",
       "VerdictMesh",
-      "LexForge AI"
+      "LexForge AI",
+      "JANQOR"
     ],
     "proof": "Zvuk · SQL queue",
     "url": "cases/zvuk.html"
@@ -616,7 +673,10 @@ window.PORTFOLIO_COMPETENCIES = [
       "Offline Speech STT/TTS",
       "PokePulse",
       "Intelligent Support Orchestrator",
-      "Dodo CV Table Detector"
+      "Dodo CV Table Detector",
+      "JANQOR",
+      "Social Content Bridge",
+      "AutoOps Brain"
     ],
     "proof": "SignalBox · delivery history",
     "url": "cases/signalbox.html"
@@ -632,7 +692,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Zvuk",
       "TelcoNet Guardian",
       "CargoPulse",
-      "VerdictMesh"
+      "VerdictMesh",
+      "Social Content Bridge"
     ],
     "proof": "StormRelay · incident response",
     "url": "cases/stormrelay.html"
@@ -681,7 +742,8 @@ window.PORTFOLIO_COMPETENCIES = [
       "Concierge Lead Gen Bot",
       "AI Ticket Agent",
       "VerdictMesh",
-      "LexForge AI"
+      "LexForge AI",
+      "AutoOps Brain"
     ],
     "proof": "Pulse · evaluation",
     "url": "cases/tiim-pulse.html"
