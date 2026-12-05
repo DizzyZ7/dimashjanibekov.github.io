@@ -142,6 +142,40 @@ try {
   await evaluate("const el=document.querySelector('#project-search'); el.value='SignalBox'; el.dispatchEvent(new Event('input',{bubbles:true}));");
   assert.ok(await evaluate("Array.from(document.querySelectorAll('#featured h3,#selected h3')).some(x=>x.textContent==='SignalBox')"));
   await evaluate("document.querySelector('#clear-project-filters').click()");
+  // Probe the actual rendered catalog without navigating any injected URL.
+  const linkCheck=await evaluate(`(() => {
+    const featured=window.PORTFOLIO_PROJECTS.find(p=>p.featured);
+    const compact=window.PORTFOLIO_PROJECTS.find(p=>!p.featured);
+    const prior=[featured.url,compact.url];
+    featured.url="javascript:void(0)";
+    compact.url="https://unapproved.invalid/";
+    document.querySelector("#clear-project-filters").click();
+    const bad=[...document.querySelectorAll("#featured a,#selected a")].some(a=>/^(javascript:|https:\/\/unapproved\.invalid)/i.test(a.getAttribute("href")||""));
+    [featured.url,compact.url]=prior;
+    document.querySelector("#clear-project-filters").click();
+    return !bad;
+  })()`);
+  assert.equal(linkCheck,true,"Unapproved catalog URLs must not render");
+  const markupCheck=await evaluate(`(() => {
+    const h=document.querySelector(".hero h1"),original=h.dataset.ru;
+    h.dataset.ru="<i>Safe</i><br><img src=x onerror=alert(1)>";
+    document.querySelector("#lang").click();
+    const safe=h.querySelectorAll("i,br").length===2&&!h.querySelector("img")&&h.textContent.includes("<img");
+    h.dataset.ru=original;
+    document.querySelector("#lang").click();
+    return safe;
+  })()`);
+  assert.equal(markupCheck,true,"Translation preserves only editorial formatting");
+  const blocked=await evaluate(`new Promise(resolve=>{
+    let violation=false;
+    const listener=e=>{if(e.blockedURI==="inline"&&e.effectiveDirective.startsWith("script-src"))violation=true;};
+    document.addEventListener("securitypolicyviolation",listener);
+    window.__portfolioInlineProbe=false;
+    const script=document.createElement("script");script.textContent="window.__portfolioInlineProbe=true";document.head.append(script);
+    setTimeout(()=>{script.remove();document.removeEventListener("securitypolicyviolation",listener);const executed=window.__portfolioInlineProbe;delete window.__portfolioInlineProbe;resolve({violation,executed});},200);
+  })`);
+  assert.deepEqual(blocked,{violation:true,executed:false},"CSP must block inline script in Chromium");
+  console.log("OK: actual browser rejects inline scripts, unsafe catalog URLs and translation markup");
   for (const width of [320,390,768,1440]) {
     await viewport(width);
     await layout(width,".nav__inner,.nav__actions,.hero__copy,.portrait,.project,.work,.case-spotlight,.competency-card,.achievement-card");
