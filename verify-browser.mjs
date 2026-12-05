@@ -197,7 +197,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#theme-control').textContent"),"Dark");
   await layout(390,".nav__inner,.review-grid,.review-card");
   assert.equal(await evaluate("document.querySelectorAll('#review-paths .review-card').length"),7);
-  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),24);
+  assert.equal(await evaluate("document.querySelectorAll('#case-index .review-card').length"),29);
   await viewport(1440);
   await layout(1440,".nav__inner,.review-grid,.review-card");
   await navigate("/index.html");
@@ -219,7 +219,7 @@ try {
   console.log("OK: local navigation measurements "+JSON.stringify(perf));
   console.log("OK: static review index, mobile/desktop and persisted language");
   await viewport(390);
-  for(const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh","cargopulse","telconet","dodo-cv","lexforge","janqor","social-bridge","autoops"]){
+  for(const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh","cargopulse","telconet","dodo-cv","lexforge","janqor","social-bridge","autoops","homeledger","worknest","sme-cashflow","concierge","islumi"]){
     await navigate("/cases/"+slug+".html");
     await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.review-card,.cs-limits");
     assert.equal(await evaluate("document.querySelectorAll('#review details').length"),3);
@@ -234,6 +234,44 @@ try {
     assert.equal(await evaluate("document.documentElement.lang"),"en");
     console.log("OK: technical interview disclosure and mobile case "+slug);
   }
+  await navigate("/interview.html","document.querySelector('#lab')?.dataset.total === '48'");
+  await layout(390,".nav__inner,.lab-filters,.lab-panel,.lab-panel textarea,.review-card");
+  assert.equal(await evaluate("document.querySelector('#lab').dataset.filtered"),"48");
+  const selectLab=async(id,value)=>evaluate("(()=>{const s=document.querySelector('#lab-"+id+"');s.value="+JSON.stringify(value)+";s.dispatchEvent(new Event('change',{bubbles:true}));})()");
+  await selectLab("role","backend");
+  await selectLab("project","homeledger");
+  assert.equal(await evaluate("document.querySelector('#lab').dataset.filtered"),"3");
+  assert.equal(await evaluate("document.querySelector('#lab-reference').hidden"),true);
+  await evaluate("(()=>{const t=document.querySelector('#lab-answer');t.value='private test answer';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await evaluate("document.querySelector('#lab-reveal').click()");
+  assert.equal(await evaluate("document.querySelector('#lab-reference').hidden"),false);
+  assert.ok(await evaluate("document.querySelector('#lab-reference-text').textContent.length > 10"));
+  assert.equal(await evaluate("document.querySelector('#lab-source').getAttribute('href')"),"cases/homeledger.html#review");
+  const questionId=await evaluate("document.querySelector('#lab-card').dataset.questionId");
+  await evaluate("document.querySelector('#lang').click()");
+  assert.equal(await evaluate("document.documentElement.lang"),"ru");
+  assert.equal(await evaluate("document.querySelector('#lab-card').dataset.questionId"),questionId);
+  assert.equal(await evaluate("document.querySelector('#lab-answer').value"),"private test answer");
+  await evaluate("document.querySelector('#lang').click()");
+  await evaluate("document.querySelector('#lab-known').click()");
+  assert.ok(await evaluate("JSON.parse(localStorage.getItem('portfolio-interview-ratings-v1')).length===1"));
+  assert.equal(await evaluate("localStorage.getItem('portfolio-interview-ratings-v1').includes('private test answer')"),false);
+  await selectLab("review","repeat");
+  assert.equal(await evaluate("document.querySelector('#lab-empty').hidden"),false);
+  await navigate("/interview.html","document.querySelector('#lab')?.dataset.total === '48'");
+  await selectLab("review","known");
+  assert.equal(await evaluate("document.querySelector('#lab').dataset.filtered"),"1");
+  assert.equal(await evaluate("document.querySelector('#lab-card').dataset.questionId"),questionId);
+  assert.equal(await evaluate("document.querySelector('#lab-answer').value"),"");
+  await evaluate("document.querySelector('#lab-clear').click();document.querySelector('#lab-clear-no').click()");
+  assert.equal(await evaluate("document.querySelector('#lab').dataset.filtered"),"1");
+  await evaluate("document.querySelector('#lab-clear').click();document.querySelector('#lab-clear-yes').click()");
+  assert.equal(await evaluate("document.querySelector('#lab').dataset.filtered"),"0");
+  await selectLab("review","all");
+  await viewport(1440);
+  await layout(1440,".nav__inner,.lab-filters,.lab-panel,.review-card");
+  await viewport(390);
+  console.log("OK: interview lab, 48 source questions, filters, language, self-assessment, privacy and reset");
   await navigate("/cases/pokepulse.html");
   await layout(390,".nav__inner,.cs-hero-grid,.cs-aside,.cs-flow,.cs-cards article,.cs-limits");
   console.log("OK: PokePulse mobile case");
