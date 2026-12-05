@@ -213,7 +213,9 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "HomeLedger",
+    caseStudy: "cases/homeledger.html",
     repo: "home-ledger",
+    stack: ["Flutter", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic"],
     category: "Mobile + Backend Product",
     featured: false,
     ru: { summary: "Self-hosted приложение учета вещей, гарантий и обслуживания: Flutter-клиент, FastAPI backend, PostgreSQL, JWT, миграции, тесты и Docker Compose." },
@@ -249,11 +251,13 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "SME Cashflow Copilot",
+    caseStudy: "cases/sme-cashflow.html",
     repo: "sme-cashflow-copilot",
+    stack: ["Python", "FastAPI", "Streamlit", "SQLite"],
     category: "Decision Support / Data",
     featured: false,
-    ru: { summary: "Cash-flow forecast, liquidity-gap detection и what-if сценарии с FastAPI/Pandas и auditable outputs." },
-    en: { summary: "Cash-flow forecasting, liquidity-gap detection and what-if scenarios with FastAPI/Pandas and auditable outputs." }
+    ru: { summary: "Детерминированный прогноз баланса по дням и what-if сценарии. Точность прогноза и экономический эффект не измерены." },
+    en: { summary: "Deterministic daily balance projections and what-if scenarios. Forecast accuracy and business impact are unmeasured." }
   },
   {
     name: "Catoku",
@@ -266,7 +270,10 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "ISLUMI",
+    caseStudy: "cases/islumi.html",
     repo: null,
+    url: null,
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "React"],
     category: "Fullstack / Telegram Mini App",
     featured: false,
     ru: { summary: "Играбельный тестовый прототип мира с островами, экспедициями, коллекцией существ и серверной прогрессией на FastAPI, PostgreSQL и React." },
@@ -282,11 +289,13 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     name: "WorkNest API",
+    caseStudy: "cases/worknest.html",
     repo: "worknest-api",
+    stack: ["Python", "FastAPI", "SQLAlchemy"],
     category: "Python Backend",
     featured: false,
-    ru: { summary: "Фокусный production-style FastAPI backend с PostgreSQL-ready wiring, SQLAlchemy, Alembic, Docker и Pytest." },
-    en: { summary: "A focused production-style FastAPI backend with PostgreSQL-ready wiring, SQLAlchemy, Alembic, Docker and Pytest." }
+    ru: { summary: "Базовый FastAPI API инцидентов с SQLAlchemy и сервисным слоем; авторизация, миграции и пагинация требуют усиления." },
+    en: { summary: "Minimal FastAPI incident API with SQLAlchemy and a service layer; authorization, migration discipline and pagination need hardening." }
   },
 {
   "name": "Sentinel",
@@ -342,7 +351,9 @@ window.PORTFOLIO_PROJECTS = [
 },
 {
   "name": "Concierge Lead Gen Bot",
+  "caseStudy": "cases/concierge.html",
   "repo": "Concierge-Lead-Gen-Bot",
+  "stack": ["Python", "aiogram", "Telethon", "PostgreSQL", "SQLAlchemy"],
   "category": "Python / Automation",
   "featured": false,
   "status": {
@@ -544,7 +555,9 @@ window.PORTFOLIO_ROLES = {
       "VerdictMesh",
       "LexForge AI",
       "JANQOR",
-      "Social Content Bridge"
+      "Social Content Bridge",
+      "ISLUMI",
+      "SME Cashflow Copilot"
     ],
     "cv": "backend"
   },
@@ -564,7 +577,8 @@ window.PORTFOLIO_ROLES = {
       "Dodo CV Table Detector",
       "JANQOR",
       "Social Content Bridge",
-      "AutoOps Brain"
+      "AutoOps Brain",
+      "SME Cashflow Copilot"
     ],
     "cv": "automation"
   },
@@ -579,7 +593,8 @@ window.PORTFOLIO_ROLES = {
       "Intelligent Support Orchestrator",
       "Zvuk",
       "JANQOR",
-      "AutoOps Brain"
+      "AutoOps Brain",
+      "WorkNest API"
     ],
     "cv": "support"
   },
@@ -606,7 +621,10 @@ window.PORTFOLIO_ROLES = {
       "Zvuk",
       "ChainScribe API",
       "Sentinel",
-      "PokePulse"
+      "PokePulse",
+      "HomeLedger",
+      "ISLUMI",
+      "Concierge Lead Gen Bot"
     ]
   },
   "security": {
@@ -618,7 +636,9 @@ window.PORTFOLIO_ROLES = {
       "ChainScribe API",
       "StormRelay",
       "Dota Exchange",
-      "LexForge AI"
+      "LexForge AI",
+      "HomeLedger",
+      "Concierge Lead Gen Bot"
     ]
   },
   "ai": {
@@ -655,7 +675,9 @@ window.PORTFOLIO_COMPETENCIES = [
       "PokePulse",
       "VerdictMesh",
       "LexForge AI",
-      "JANQOR"
+      "JANQOR",
+      "ISLUMI",
+      "SME Cashflow Copilot"
     ],
     "proof": "Zvuk · SQL queue",
     "url": "cases/zvuk.html"
@@ -708,7 +730,9 @@ window.PORTFOLIO_COMPETENCIES = [
       "StormRelay",
       "ChainScribe API",
       "Dota Exchange",
-      "LexForge AI"
+      "LexForge AI",
+      "HomeLedger",
+      "Concierge Lead Gen Bot"
     ],
     "proof": "Sentinel · baseline / SARIF",
     "url": "cases/sentinel.html"
@@ -724,7 +748,10 @@ window.PORTFOLIO_COMPETENCIES = [
       "Zvuk",
       "ChainScribe API",
       "SignalBox",
-      "PokePulse"
+      "PokePulse",
+      "HomeLedger",
+      "ISLUMI",
+      "Concierge Lead Gen Bot"
     ],
     "proof": "Zvuk · integration tests",
     "url": "cases/zvuk.html#evidence"
