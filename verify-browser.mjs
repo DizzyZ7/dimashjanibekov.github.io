@@ -150,7 +150,7 @@ try {
     featured.url="javascript:void(0)";
     compact.url="https://unapproved.invalid/";
     document.querySelector("#clear-project-filters").click();
-    const bad=[...document.querySelectorAll("#featured a,#selected a")].some(a=>/^(javascript:|https:\/\/unapproved\.invalid)/i.test(a.getAttribute("href")||""));
+    const bad=[...document.querySelectorAll("#featured a,#selected a")].some(a=>{const href=(a.getAttribute("href")||"").toLowerCase();return href.startsWith("javascript:")||href.startsWith("https://unapproved.invalid");});
     [featured.url,compact.url]=prior;
     document.querySelector("#clear-project-filters").click();
     return !bad;
