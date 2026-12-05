@@ -50,18 +50,22 @@ Then open <http://localhost:8080>.
 
 ## Verification
 
+Run the existing regression suite from the repository root:
+
 ```bash
+node verify-security.mjs
 node verify-site.mjs
+node verify-browser.mjs
 ```
 
-The check validates required files, bilingual content, SEO metadata, portfolio positioning, flagship project evidence, the scoped automation metric, private-project link safety, and no employment-arrangement terminology.
+The browser check requires a recent Node.js with built-in WebSocket and installed Chrome/Chromium (set CHROME_BIN if needed). CI runs the same checks, including CSP, safe translations/links, responsive layouts, theme and language, role filters, six deterministic simulations and Interview Lab. Results are scoped to the tested commit, not a guarantee of production reliability.
 
-## Case studies
+## Engineering evidence
 
-Three bilingual case pages are directly available on GitHub Pages without client-side rendering:
+- [Engineering review index](engineering.html) — 29 bilingual case studies, seven role-based review paths and explicit verification boundaries.
+- [Selected projects](index.html#start-here) — six flagship entry points.
+- [Interview Lab](interview.html) — 48 case-based questions, local self-assessment only.
+- [Engineering quality standard](docs/ENGINEERING_QUALITY_STANDARD.md) — release gates and flagship backlog.
+- [Security policy](SECURITY.md) and [scoped security review](docs/PORTFOLIO_SECURITY.md).
 
-- [VINFLOW](cases/vinflow.html) — OCR and document/inventory workflows; 78 historical CI unit tests, with production limitations clearly stated.
-- [StormRelay](cases/stormrelay.html) — incident correlation, at-least-once processing, runbooks and tracing; illustrative UI explicitly marked as concept.
-- [Catoku](cases/catoku.html) — Telegram Mini App with server-validated gameplay, synced drafts and cosmetic Stars payments.
-
-Each case includes links to public source code, a functional architecture diagram, engineering trade-offs, reviewable evidence, limitations, and a **clearly labeled synthetic interface illustration**. Shared RU/EN preference and accessible navigation work without any external JavaScript dependencies.
+Case diagrams and browser simulations explain design; they do not establish live service behavior. No private product source is published. Fresh project-level tests, load measurements and deployment validation need separate evidence.
