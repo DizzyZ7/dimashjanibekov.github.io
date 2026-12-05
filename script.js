@@ -64,13 +64,17 @@
 
   function statusFor(project) {
     if (typeof project.status === "string") return project.status;
-    return project.status?.[language] || project.status?.ru || "public";
+    return project.status?.[language] || project.status?.ru || (project.repo ? (language === "ru" ? "Публичный код" : "Public source") : (language === "ru" ? "Закрытый код" : "Private source"));
   }
 
   function projectUrl(project) {
     if (project.url === null || (!project.url && !project.repo)) return null;
-    if (project.url) return project.url;
-    return `${githubBase}${encodeURIComponent(project.repo)}`;
+    if (project.url) {
+      // Only explicitly approved public demos, never arbitrary URI schemes or credentials.
+      return typeof project.url === "string" && project.url === "https://dotaex.ru/" ? project.url : null;
+    }
+    if (typeof project.repo !== "string" || !/^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(project.repo)) return null;
+    return githubBase + encodeURIComponent(project.repo);
   }
 
   function caseStudyLink(project) {
@@ -166,13 +170,36 @@
       .join("");
   }
 
+  // Preserve the two editorial formatting tags without interpreting arbitrary HTML.
+  function renderTranslation(element, value) {
+    if (!/<(?:br|i|\/i)>/.test(value)) {
+      element.textContent = value;
+      return;
+    }
+    const parts = value.split(/(<br>|<i>|<\/i>)/);
+    const fragment = document.createDocumentFragment();
+    let emphasis = null;
+    for (const part of parts) {
+      if (part === "<br>") {
+        (emphasis || fragment).append(document.createElement("br"));
+      } else if (part === "<i>" && !emphasis) {
+        emphasis = document.createElement("i");
+        fragment.append(emphasis);
+      } else if (part === "</i>" && emphasis) {
+        emphasis = null;
+      } else if (part) {
+        (emphasis || fragment).append(document.createTextNode(part));
+      }
+    }
+    element.replaceChildren(fragment);
+  }
+
   function applyLanguage() {
     document.documentElement.lang = language;
 
     $$('[data-ru][data-en]').forEach(element => {
       const value = element.dataset[language] || "";
-      if (value.includes("<")) element.innerHTML = value;
-      else element.textContent = value;
+      renderTranslation(element, value);
     });
 
     const languageButton = $("#lang");
