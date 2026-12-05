@@ -13,6 +13,14 @@ const requiredFiles = [
   "robots.txt",
   "sitemap.xml",
   "cases/dota-exchange.html",
+  "interview.html",
+  "interview.js",
+  "interview.css",
+  "cases/homeledger.html",
+  "cases/worknest.html",
+  "cases/sme-cashflow.html",
+  "cases/concierge.html",
+  "cases/islumi.html",
   "cases/janqor.html",
   "cases/social-bridge.html",
   "cases/autoops.html",
@@ -172,7 +180,7 @@ function exerciseRole(role, query = "", skill = "", reset = false) {
 for (const role of ["all", ...Object.keys(roleMap), "constructor", "unknown"]) {
   assertions.push([exerciseRole(role), "runtime role filtering: " + role]);
 }
-for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum", "pokepulse", "chainscribe", "rag-orchestrator", "qa-e2e", "verdictmesh", "cargopulse", "telconet", "dodo-cv", "lexforge", "janqor", "social-bridge", "autoops"]) {
+for (const slug of ["zvuk", "horeca-integrations", "medclick", "signalbox", "speech-ai", "tiim-pulse", "sentinel", "forgequorum", "pokepulse", "chainscribe", "rag-orchestrator", "qa-e2e", "verdictmesh", "cargopulse", "telconet", "dodo-cv", "lexforge", "janqor", "social-bridge", "autoops", "homeledger", "worknest", "sme-cashflow", "concierge", "islumi"]) {
   const page = await readFile("cases/" + slug + ".html", "utf8");
   assertions.push([page.includes('id="architecture"') && page.includes('id="evidence"') && page.includes("CURRENT LIMITATIONS") && page.includes("data-en="), "bilingual evidence and limitations: " + slug]);
   assertions.push([html.includes("cases/" + slug + ".html") && sitemap.includes("cases/" + slug + ".html"), "case discovery: " + slug]);
@@ -220,7 +228,7 @@ for(const url of caseUrls){
 for(const role of Object.keys(roleMap)) assertions.push([indexPage.includes("index.html?role="+role+"#roles"),"review route: "+role]);
 const scripts = [...html.matchAll(/<script src="([^"]+)"([^>]*)>/g)];
 assertions.push([scripts.length===3 && scripts.every(s=>s[2].includes("defer")) && scripts[0][1].startsWith("projects.js") && scripts[1][1].startsWith("script.js") && scripts[2][1].startsWith("cases/case.js"),"deferred scripts with language-first initialization"]);
-for (const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh","cargopulse","telconet","dodo-cv","lexforge","janqor","social-bridge","autoops"]) {
+for (const slug of ["chainscribe","rag-orchestrator","qa-e2e","verdictmesh","cargopulse","telconet","dodo-cv","lexforge","janqor","social-bridge","autoops","homeledger","worknest","sme-cashflow","concierge","islumi"]) {
   const page=await readFile("cases/"+slug+".html","utf8");
   assertions.push([page.includes('id="review"') && (page.match(/<details class="project-details">/g)||[]).length===3 && page.includes("proposed checks are not claimed") && indexPage.includes('href="cases/'+slug+'.html#review"'),"technical review questions and boundaries: "+slug]);
 }
@@ -251,6 +259,19 @@ for(const [name,slug,needle] of [["JANQOR","janqor","github.com/DizzyZ7/JANQOR"]
 }
 const autoops=await readFile("cases/autoops.html","utf8");
 assertions.push([autoops.includes("not a trained model") && autoops.includes("without robust escaping"),"AutoOps baseline and template safety"]);
+const lab=await readFile("interview.html","utf8");
+const labJS=await readFile("interview.js","utf8");
+const labManifest=JSON.parse(labJS.match(/const sources=(\[.*\]);/)[1]);
+assertions.push([labManifest.length===16 && new Set(labManifest.map(x=>x[0])).size===16 && labManifest.every(([slug,name,types])=>names.includes(name)&&types.split(" ").length===3&&lab.includes('href="cases/'+slug+'.html#review"')),"interview source manifest and 48 questions"]);
+assertions.push([html.includes('href="interview.html"') && indexPage.includes('href="interview.html"') && sitemap.includes("/interview.html"),"interview lab discovery"]);
+for(const [slug,name] of labManifest){
+  const project=context.window.PORTFOLIO_PROJECTS.find(p=>p.name===name);
+  assertions.push([project?.caseStudy==="cases/"+slug+".html" && Object.values(roleMap).some(r=>r.projects.includes(name)),"interview source role mapping: "+slug]);
+}
+const island=await readFile("cases/islumi.html","utf8");
+const islandProject=context.window.PORTFOLIO_PROJECTS.find(p=>p.name==="ISLUMI");
+assertions.push([islandProject?.url===null && !islandProject.repo && !island.includes("github.com/DizzyZ7/ISLUMI") && island.includes("Private source review"),"ISLUMI privacy"]);
+assertions.push([labJS.includes('fetch("cases/"+slug+".html"') && !labJS.includes("fetch(\"http") && !labJS.includes("method:") && labJS.includes("JSON.stringify([...ratings])") && !labJS.includes("JSON.stringify([...answers])"),"interview local-only answers and ratings"]);
 const failed = assertions.filter(([ok]) => !ok);
 if (failed.length) {
   for (const [, label] of failed) console.error(`FAIL: ${label}`);
