@@ -17,6 +17,8 @@ jobs:
           node --check projects.js
           node --check cases/case.js
           node --check cases/demos.js
+          node --check interview.js
+          node --check verify-site.mjs
           node --check verify-browser.mjs
       - name: Verify portfolio content
         run: node verify-site.mjs
